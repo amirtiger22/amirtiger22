@@ -1,0 +1,10 @@
+# اجرای سایت روی سرور شخصی:
+#   cd deploy && docker compose -f docker-compose.host.yml up -d --build
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
