@@ -1,0 +1,14 @@
+/*
+Theme Name: Stylist
+Theme URI: https://example.com/
+Author: STYLIST
+Description: قالب فروشگاه پوشاک استایلیست — فارسی، راست‌چین و مدیریت‌شده از پیشخوان وردپرس.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+Text Domain: stylist
+Tags: e-commerce, rtl-language-support
+*/
+
+/* استایل اصلی در assets/css/app.css ساخته می‌شود (Tailwind). */

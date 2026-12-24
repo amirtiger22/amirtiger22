@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:wp:css": "tailwindcss -i src/index.css -o wordpress/theme/stylist/assets/css/app.css --content \"wordpress/theme/stylist/**/*.php,wordpress/theme/stylist/assets/js/*.js\" --minify"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.1",

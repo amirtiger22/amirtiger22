@@ -51,3 +51,22 @@ docker compose -f docker-compose.base44.yml up -d
 4. `/cart` → `/checkout` — apply `STYLIST10`, complete the three steps with any digits, and the
    confirmation shows an `STY-######` order that then appears under `/account`.
 5. `/wishlist` — hearts persist across reloads; "Move to bag" moves the piece.
+
+## WordPress theme (`wordpress/`)
+
+A classic WordPress port of the same storefront lives in `wordpress/theme/stylist/`: products and
+orders are WordPress data (CPTs `product` and `stylist_order`), the bag is a cookie, the wishlist is
+`localStorage`. It is **not** part of the Vite preview — the preview stack only runs `web` on 3000.
+
+- Build the installable theme: `docker compose -f docker-compose.base44.yml exec -T web sh deploy/package-wordpress.sh`
+  (or `sh deploy/package-wordpress.sh` where Node runs). It compiles the theme CSS from `src/index.css`
+  with Tailwind over `wordpress/theme/stylist/**/*.php`, copies `public/images` and the Vazirmatn woff2
+  files, and writes `.wpbuild/stylist` (gitignored). Without it the theme has no CSS or images.
+- Verification needs a real WordPress (`wordpress` + `mariadb` containers, then
+  `wp core install`, `wp theme activate stylist`, `wp rewrite structure '/%postname%/'`,
+  `wp stylist seed`). After seeding, `/`, `/shop/`, `/product/<slug>/`, `/cart/`, `/checkout/`,
+  `/wishlist/`, `/account/`, `/collections/` and the info pages must answer 200.
+- The Persian copy in `wordpress/theme/stylist/inc/info-pages.php` mirrors `src/pages/InfoPage.tsx`;
+  update both when that copy changes.
+- Behind a TLS proxy WordPress emits `http://` asset URLs unless `X-Forwarded-Proto` reaches PHP;
+  `functions.php` already sets `$_SERVER['HTTPS']` from it.

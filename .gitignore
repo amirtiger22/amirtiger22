@@ -7,3 +7,8 @@ dist-ssr
 .env.*
 !.env.example
 npm-debug.log*
+.wpbuild
+stylist-wordpress.zip
+stylist-wordpress.tar.gz
+wordpress/theme/stylist/assets/images
+wordpress/theme/stylist/assets/fonts

@@ -1,0 +1,1091 @@
+{
+  "collections": [
+    {
+      "slug": "the-minimal-collection",
+      "name": "کالکشن مینیمال",
+      "description": "فرم‌های آرام، پارچه‌های سنجیده. قطعه‌هایی که هر چیز دیگری را ساده‌تر می‌کنند.",
+      "image": "col-minimal.jpg",
+      "order": 1
+    },
+    {
+      "slug": "urban-essentials",
+      "name": "ضروری‌های شهری",
+      "description": "خیاطیِ غیررسمی و پنبهٔ سنگین برای شهر، بعد از ساعت کاری.",
+      "image": "col-urban.jpg",
+      "order": 2
+    },
+    {
+      "slug": "timeless-classics",
+      "name": "کلاسیک‌های ماندگار",
+      "description": "پوشاک بیرونی و خیاطیِ سرمایه‌ای، ساخته‌شده برای ماندن پس از فصل.",
+      "image": "col-timeless.jpg",
+      "order": 3
+    },
+    {
+      "slug": "winter-edit",
+      "name": "ادیت زمستان",
+      "description": "کشمیر، پشم دوسر و لایه‌هایی که تا پایان زمستان همراه شما هستند.",
+      "image": "col-winter.jpg",
+      "order": 4
+    },
+    {
+      "slug": "modern-streetwear",
+      "name": "استریت‌ویر مدرن",
+      "description": "فرم‌های راحت، پالت‌های تکرنگ، بدون هیاهو.",
+      "image": "look-3.jpg",
+      "order": 5
+    }
+  ],
+  "sizes": [
+    {
+      "slug": "xs",
+      "name": "XS",
+      "order": 1
+    },
+    {
+      "slug": "s",
+      "name": "S",
+      "order": 2
+    },
+    {
+      "slug": "m",
+      "name": "M",
+      "order": 3
+    },
+    {
+      "slug": "l",
+      "name": "L",
+      "order": 4
+    },
+    {
+      "slug": "xl",
+      "name": "XL",
+      "order": 5
+    },
+    {
+      "slug": "free-size",
+      "name": "فری‌سایز",
+      "order": 6
+    },
+    {
+      "slug": "39",
+      "name": "39",
+      "order": 7
+    },
+    {
+      "slug": "40",
+      "name": "40",
+      "order": 8
+    },
+    {
+      "slug": "41",
+      "name": "41",
+      "order": 9
+    },
+    {
+      "slug": "42",
+      "name": "42",
+      "order": 10
+    },
+    {
+      "slug": "43",
+      "name": "43",
+      "order": 11
+    },
+    {
+      "slug": "44",
+      "name": "44",
+      "order": 12
+    }
+  ],
+  "colors": [
+    {
+      "slug": "camel",
+      "name": "شتری",
+      "hex": "#8a6242"
+    },
+    {
+      "slug": "charcoal",
+      "name": "زغالی",
+      "hex": "#3a3a3a"
+    },
+    {
+      "slug": "ivory",
+      "name": "استخوانی",
+      "hex": "#efe9dd"
+    },
+    {
+      "slug": "navy",
+      "name": "سرمه‌ای",
+      "hex": "#252f45"
+    },
+    {
+      "slug": "oat",
+      "name": "شیری",
+      "hex": "#d3c4ad"
+    },
+    {
+      "slug": "cream",
+      "name": "کرم",
+      "hex": "#e9e1d2"
+    },
+    {
+      "slug": "white",
+      "name": "سفید",
+      "hex": "#f5f2ea"
+    },
+    {
+      "slug": "sky",
+      "name": "آبی آسمانی",
+      "hex": "#b9c7d2"
+    },
+    {
+      "slug": "sand",
+      "name": "شنی",
+      "hex": "#cfc2ae"
+    },
+    {
+      "slug": "maroon",
+      "name": "زرشکی",
+      "hex": "#5d2433"
+    },
+    {
+      "slug": "rouge",
+      "name": "راژه",
+      "hex": "#2c2c34"
+    },
+    {
+      "slug": "black",
+      "name": "مشکی",
+      "hex": "#1c1c1c"
+    },
+    {
+      "slug": "cognac",
+      "name": "کنیاک",
+      "hex": "#8a5a33"
+    },
+    {
+      "slug": "dark-brown",
+      "name": "قهوه‌ای تیره",
+      "hex": "#4a3a2e"
+    },
+    {
+      "slug": "olive",
+      "name": "زیتونی",
+      "hex": "#5c5c44"
+    },
+    {
+      "slug": "indigo",
+      "name": "نیلی",
+      "hex": "#3d4f66"
+    },
+    {
+      "slug": "ecru",
+      "name": "اکرو",
+      "hex": "#e3dbc9"
+    },
+    {
+      "slug": "tan",
+      "name": "عسلی",
+      "hex": "#b18962"
+    },
+    {
+      "slug": "grey",
+      "name": "طوسی",
+      "hex": "#8f8f8d"
+    },
+    {
+      "slug": "khaki",
+      "name": "خاکی",
+      "hex": "#a4907a"
+    },
+    {
+      "slug": "tortoise",
+      "name": "لاک‌پشتی",
+      "hex": "#6b4a2a"
+    }
+  ],
+  "products": [
+    {
+      "slug": "brown-wool-coat",
+      "name": "پالتو پشمی قهوه‌ای",
+      "department": "women",
+      "type": "outerwear",
+      "price": 5670000,
+      "compare_at": 7200000,
+      "images": [
+        "prod-01.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "camel",
+        "charcoal",
+        "ivory"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "پالتویی با ساختار نرم از پشم دوسر ایتالیایی. شانه‌های افتاده و خطی بلند و راحت، آن را به قطعهٔ آرام و مرکزی کمد زمستانی تبدیل می‌کند.",
+      "details": [
+        "۸۰٪ پشم بکر، ۲۰٪ کشمیر",
+        "ساختار دوسر و بدون آستر",
+        "دکمه‌های شاخ، جیب‌های Welt عمیق",
+        "فقط خشک‌شویی — ساخت پرتغال"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 88,
+      "released_at": "2026-11-28",
+      "collections": [
+        "timeless-classics",
+        "winter-edit"
+      ]
+    },
+    {
+      "slug": "plaid-wool-blazer",
+      "name": "بلیزر پشمی چهارخانه",
+      "department": "women",
+      "type": "tailoring",
+      "price": 6450000,
+      "compare_at": 0,
+      "images": [
+        "prod-02.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "navy",
+        "charcoal"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "بلیزری تک‌دکمه با پدینگ نرم و خطی بلندتر که تیزی خیاطی را با راحتی متعادل می‌کند. باز روی بافت بپوشید یا بسته مثل یک کت.",
+      "details": [
+        "۹۸٪ پشم، ۲٪ الاستان",
+        "ساختار نیمه‌کانواس",
+        "آستر کوپرو، بستن دو دکمه",
+        "فقط خشک‌شویی"
+      ],
+      "is_new": false,
+      "bestseller": true,
+      "in_stock": true,
+      "popularity": 95,
+      "released_at": "2026-10-22",
+      "collections": [
+        "timeless-classics",
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "alpaca-knit-poncho",
+      "name": "پونچو بافت آلپاکا",
+      "department": "women",
+      "type": "knitwear",
+      "price": 3300000,
+      "compare_at": 0,
+      "images": [
+        "prod-03.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "oat",
+        "cream"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "پونچوی آلپاکای برس‌خورده با بافت باز و ریزش سخاوتمندانه. یک سایز، روی هر چیزی از پیراهن تا کاپشن چرم.",
+      "details": [
+        "۷۰٪ آلپاکا، ۳۰٪ پشم مرینو",
+        "بافت سبدی باز، لبهٔ پرداخت‌شده با دست",
+        "شست‌وشوی دستی با آب سرد، خشک کردن خوابیده",
+        "ساخت پرو"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 84,
+      "released_at": "2026-11-21",
+      "collections": [
+        "winter-edit"
+      ]
+    },
+    {
+      "slug": "cotton-crew-sweater",
+      "name": "پلیور یقه‌گرد پنبه‌ای",
+      "department": "women",
+      "type": "knitwear",
+      "price": 2850000,
+      "compare_at": 0,
+      "images": [
+        "prod-04.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "white",
+        "oat"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "پلیوری تمیز و نازک از پنبهٔ آلی فشرده. به‌قدری محکم که فرمش را نگه دارد و به‌قدری سبک که زیر پالتو لایه شود.",
+      "details": [
+        "۱۰۰٪ پنبهٔ آلی فشرده",
+        "بافت ریز ۱۴ گیج",
+        "یقه و سرآستین کشباف",
+        "شست‌وشوی ماشینی با آب سرد، خشک کردن خوابیده"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 74,
+      "released_at": "2026-09-14",
+      "collections": [
+        "the-minimal-collection",
+        "winter-edit"
+      ]
+    },
+    {
+      "slug": "light-blue-trench-coat",
+      "name": "بارانی آبی روشن",
+      "department": "women",
+      "type": "outerwear",
+      "price": 7470000,
+      "compare_at": 0,
+      "images": [
+        "prod-05.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "sky",
+        "sand"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "روایتی مدرن از بارانی، در گاباردین پنبهٔ ضدآب. یقه‌های تمیز، کمربند هم‌جنس و دامنی که کمی پایین‌تر از زانو می‌افتد.",
+      "details": [
+        "۱۰۰٪ گاباردین پنبه، پرداخت ضدآب",
+        "کمربند هم‌جنس، پاپیون طوفان، جیب‌های Welt",
+        "کمربند جداشدنی، دریچهٔ پشت",
+        "فقط خشک‌شویی"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 90,
+      "released_at": "2026-11-30",
+      "collections": [
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "burgundy-wool-coat",
+      "name": "پالتو پشمی زرشکی",
+      "department": "women",
+      "type": "outerwear",
+      "price": 6750000,
+      "compare_at": 8400000,
+      "images": [
+        "prod-06.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "maroon",
+        "camel"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "پالتوی تک‌دکمه از ملتون پشمی متراکم، با برشی بلند و باریک. رنگی که کمدی کاملاً نوترال را زنده می‌کند.",
+      "details": [
+        "۹۰٪ پشم، ۱۰٪ کشمیر ملتون",
+        "آستر کامل، یقهٔ نوک‌تیز",
+        "بستن سه دکمه، جیب‌های Welt",
+        "فقط خشک‌شویی"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 82,
+      "released_at": "2026-10-02",
+      "collections": [
+        "winter-edit",
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "pinstripe-wide-leg-trousers",
+      "name": "شلوار دم‌پا گشاد راژه",
+      "department": "women",
+      "type": "clothing",
+      "price": 2940000,
+      "compare_at": 0,
+      "images": [
+        "prod-07.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "rouge",
+        "black"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "شلوار کمر‌بلند با دم‌پای گشاد و خط اتوی مرکزی. به‌قدری رسمی برای محل کار و به‌قدری راحت برای آخر هفته.",
+      "details": [
+        "۶۸٪ پشم، ۳۰٪ ویسکوز، ۲٪ الاستان",
+        "کمر بلند، دم‌پای گشاد، جیب‌های کناری",
+        "بستن با قلاب و دکمه",
+        "فقط خشک‌شویی"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 71,
+      "released_at": "2026-08-19",
+      "collections": [
+        "urban-essentials",
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "oversized-linen-shirt",
+      "name": "پیراهن کتان اورسایز",
+      "department": "women",
+      "type": "clothing",
+      "price": 2070000,
+      "compare_at": 0,
+      "images": [
+        "prod-08.jpg",
+        "cat-women.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "ivory",
+        "sand"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "کتان اروپایی شسته‌شده با شانهٔ افتاده و دامن بلند. مثل پیراهن می‌نشیند، مثل یک ژاکت سبک کار می‌کند.",
+      "details": [
+        "۱۰۰٪ کتان اروپایی شسته‌شده",
+        "شانهٔ افتاده، دامن منحنی",
+        "دکمه‌های صدفی",
+        "شست‌وشوی ماشینی با آب سرد، خشک کردن روی بند"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 66,
+      "released_at": "2026-06-30",
+      "collections": [
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "brown-leather-jacket",
+      "name": "کاپشن چرم قهوه‌ای",
+      "department": "men",
+      "type": "outerwear",
+      "price": 7470000,
+      "compare_at": 0,
+      "images": [
+        "prod-09.jpg",
+        "cat-men.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "cognac",
+        "dark-brown"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "کاپشن بلوزونی ساده از پوست نرم بره. خطوط تمیز، یراق هم‌رنگ و فیتی نزدیک به بدن، بدون اینکه تنگ باشد.",
+      "details": [
+        "۱۰۰٪ چرم بره",
+        "یراق YKK هم‌رنگ",
+        "آستر ویسکوز لایه‌دوزی",
+        "فقط شست‌وشو در خشک‌شویی تخصصی چرم"
+      ],
+      "is_new": false,
+      "bestseller": true,
+      "in_stock": true,
+      "popularity": 98,
+      "released_at": "2026-10-11",
+      "collections": [
+        "urban-essentials",
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "olive-utility-jacket",
+      "name": "کاپشن یوتیلیتی زیتونی",
+      "department": "men",
+      "type": "outerwear",
+      "price": 5370000,
+      "compare_at": 0,
+      "images": [
+        "prod-10.jpg",
+        "cat-men.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "olive",
+        "sand"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "کاپشن فیلد چهار‌جیبه از توییل پنبهٔ شسته. از همان اولین بار نرم است و جای کافی برای لایهٔ بافت زیرش دارد.",
+      "details": [
+        "۱۰۰٪ توییل پنبه با شست‌وشوی نهایی",
+        "چهار جیب وصله‌ای، دکمه‌های کوروزو",
+        "کمر با بند تنظیم",
+        "شست‌وشوی ماشینی با آب سرد"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 78,
+      "released_at": "2026-09-05",
+      "collections": [
+        "urban-essentials"
+      ]
+    },
+    {
+      "slug": "blue-oxford-shirt",
+      "name": "پیراهن آکسفورد آبی",
+      "department": "men",
+      "type": "clothing",
+      "price": 2370000,
+      "compare_at": 0,
+      "images": [
+        "prod-11.jpg",
+        "cat-men.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "sky",
+        "white"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "آکسفورد امضای ما از پنبهٔ الیاف‌بلند. یقهٔ دکمه‌دار نرم، یک جیب سینه و فیت رگولار تمیز.",
+      "details": [
+        "۱۰۰٪ آکسفورد پنبهٔ الیاف‌بلند",
+        "یقهٔ دکمه‌دار، یک جیب",
+        "فیت رگولار، پلیسهٔ پشت",
+        "شست‌وشوی ماشینی با آب سرد"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 72,
+      "released_at": "2026-07-08",
+      "collections": [
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "denim-trucker-jacket",
+      "name": "کاپشن جین تراکر",
+      "department": "men",
+      "type": "outerwear",
+      "price": 3870000,
+      "compare_at": 0,
+      "images": [
+        "prod-12.jpg",
+        "cat-men.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "indigo",
+        "ecru"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "تراکر کلاسیک از جین ژاپنی سخت، با برشی کمی باکس‌شکل. دقیقاً همان‌جایی رنگ می‌بازد که آن را تا می‌زنید.",
+      "details": [
+        "۱۰۰٪ جین سلودج ژاپنی",
+        "جیب‌های فلاف سینه، تنظیم‌کنندهٔ کناری",
+        "پرچ مسی، دوخت هم‌رنگ",
+        "شست‌وشوی ماشینی با آب سرد، پشت‌ورو"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 87,
+      "released_at": "2026-11-18",
+      "collections": [
+        "urban-essentials",
+        "modern-streetwear"
+      ]
+    },
+    {
+      "slug": "black-leather-biker-jacket",
+      "name": "کاپشن چرم بایکر مشکی",
+      "department": "men",
+      "type": "outerwear",
+      "price": 7950000,
+      "compare_at": 0,
+      "images": [
+        "prod-13.jpg",
+        "cat-men.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "black"
+      ],
+      "size_slugs": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "description": "بایکر نامتقارن از برهٔ سنگین، با درزهای نرم‌شده. به‌قدری تیز که روی خیاطی بپوشید و به‌قدری ساده که با تی‌شرت جفت شود.",
+      "details": [
+        "۱۰۰٪ چرم برهٔ سنگین",
+        "زیپ نامتقارن، یقهٔ دکمه‌ای",
+        "آستر لایه‌دوزی، دو جیب زیپ‌دار",
+        "فقط شست‌وشو در خشک‌شویی تخصصی چرم"
+      ],
+      "is_new": false,
+      "bestseller": true,
+      "in_stock": true,
+      "popularity": 97,
+      "released_at": "2026-11-02",
+      "collections": [
+        "timeless-classics",
+        "modern-streetwear"
+      ]
+    },
+    {
+      "slug": "leather-loafers",
+      "name": "لوفر چرم",
+      "department": "shoes",
+      "type": "shoes",
+      "price": 4650000,
+      "compare_at": 5700000,
+      "images": [
+        "prod-14.jpg",
+        "cat-shoes.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "tan",
+        "black"
+      ],
+      "size_slugs": [
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "description": "لوفری نرم و بی‌آستر روی زیرهٔ چرم باریک. سبک، منعطف و آرام‌شیک، هم با خیاطی و هم با جین.",
+      "details": [
+        "رویهٔ چرم گوسالهٔ ایتالیایی",
+        "بدون آستر، پیشانی دست‌دوز",
+        "زیرهٔ چرم با لایهٔ لاستیک",
+        "بعد از هر بار پوشیدن برس بزنید"
+      ],
+      "is_new": false,
+      "bestseller": true,
+      "in_stock": true,
+      "popularity": 96,
+      "released_at": "2026-10-16",
+      "collections": [
+        "the-minimal-collection",
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "leather-court-sneakers",
+      "name": "کتانی چرم کورت",
+      "department": "shoes",
+      "type": "shoes",
+      "price": 3750000,
+      "compare_at": 0,
+      "images": [
+        "prod-15.jpg",
+        "cat-shoes.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "white",
+        "black"
+      ],
+      "size_slugs": [
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "description": "سیلوئت تمیز کورت از چرم گوسالهٔ تمام‌دانه. دوخت هم‌رنگ، زیرهٔ کاپ‌سول باریک و هیچ چیز دیگر.",
+      "details": [
+        "رویهٔ چرم گوسالهٔ تمام‌دانه",
+        "زیرهٔ کاپ‌سول لاستیک طبیعی",
+        "آستر و کفی چرم گوساله",
+        "با پارچهٔ نرم پاک کنید"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 93,
+      "released_at": "2026-11-25",
+      "collections": [
+        "the-minimal-collection",
+        "urban-essentials"
+      ]
+    },
+    {
+      "slug": "suede-trainers",
+      "name": "کتانی جیر",
+      "department": "shoes",
+      "type": "shoes",
+      "price": 4050000,
+      "compare_at": 0,
+      "images": [
+        "prod-16.jpg",
+        "cat-shoes.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "grey",
+        "sand"
+      ],
+      "size_slugs": [
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "description": "فرم رترو‌رانینگ از جیر برس‌خورده و مش. زیرهٔ میانی بالشتک‌دار که یک روز طولانی شهری را راحت می‌کند.",
+      "details": [
+        "رویهٔ جیر برس‌خورده و مش",
+        "زیرهٔ میانی EVA بالشتک‌دار",
+        "آستر نساجی، کفی جداشدنی",
+        "فقط لکه‌زدایی موضعی"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 76,
+      "released_at": "2026-08-24",
+      "collections": [
+        "urban-essentials",
+        "modern-streetwear"
+      ]
+    },
+    {
+      "slug": "structured-top-handle-bag",
+      "name": "کیف دسته‌دار ساختارمند",
+      "department": "bags",
+      "type": "bags",
+      "price": 4470000,
+      "compare_at": 0,
+      "images": [
+        "prod-17.jpg",
+        "cat-bags.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "black",
+        "khaki"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "کیف دسته‌دار جمع‌وجمع با خطی معماری‌وار و تمیز. جای گوشی، جاکارتی، کلید و یک دفترچهٔ کوچک را دارد.",
+      "details": [
+        "چرم گوسالهٔ ایتالیایی صاف",
+        "یراق طلایی مات",
+        "آستر جیر، جیب داخلی",
+        "بند شانه جداشدنی"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 92,
+      "released_at": "2026-11-30",
+      "collections": [
+        "the-minimal-collection",
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "woven-leather-tote",
+      "name": "توت‌بگ چرم بافت",
+      "department": "bags",
+      "type": "bags",
+      "price": 5550000,
+      "compare_at": 0,
+      "images": [
+        "prod-18.jpg",
+        "cat-bags.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "tan",
+        "cognac"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "نوارهای چرم دباغی‌شدهٔ گیاهی که با دست بافته شده‌اند، با بدنهٔ نرم و بی‌آستر. به‌قدری بزرگ که لپ‌تاپ و یک جفت کفش دیگر جا شود.",
+      "details": [
+        "چرم دباغی گیاهی دست‌بافت",
+        "بدون آستر، ساختار نرم",
+        "بستن مغناطیسی، جیب داخلی",
+        "ساخت اسپانیا"
+      ],
+      "is_new": false,
+      "bestseller": true,
+      "in_stock": true,
+      "popularity": 89,
+      "released_at": "2026-09-30",
+      "collections": [
+        "urban-essentials"
+      ]
+    },
+    {
+      "slug": "leather-messenger-bag",
+      "name": "کیف چرم مسنجر",
+      "department": "bags",
+      "type": "bags",
+      "price": 5850000,
+      "compare_at": 0,
+      "images": [
+        "prod-19.jpg",
+        "cat-bags.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "cognac",
+        "black"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "مسنجر تخت و ضربدری از چرم دباغی گیاهی که با هر سفر پتینه می‌گیرد. لپ‌تاپ ۱۳ اینچ جا می‌شود.",
+      "details": [
+        "چرم تمام‌دانهٔ دباغی گیاهی",
+        "قلاب برنجی توپر",
+        "آستر توییل پنبه، جیب لپ‌تاپ",
+        "بند چرم تنظیم‌شدنی"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 68,
+      "released_at": "2026-05-26",
+      "collections": [
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "canvas-backpack",
+      "name": "کوله‌پشتی کتان",
+      "department": "bags",
+      "type": "bags",
+      "price": 2850000,
+      "compare_at": 0,
+      "images": [
+        "prod-20.jpg",
+        "cat-bags.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "navy",
+        "black"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "کولهٔ روزمرهٔ ساده از کتان سنگین با تزئینات چرم و جیب بالشتک‌دار لپ‌تاپ. برای مسیر خانه تا محل کار، نه کوه.",
+      "details": [
+        "کتان وکس‌خوردهٔ ۱۸ اونس",
+        "تزئینات چرم، یراق برنجی",
+        "جیب بالشتک‌دار لپ‌تاپ ۱۵ اینچ",
+        "فقط لکه‌زدایی موضعی"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 63,
+      "released_at": "2026-04-12",
+      "collections": [
+        "urban-essentials",
+        "modern-streetwear"
+      ]
+    },
+    {
+      "slug": "round-acetate-sunglasses",
+      "name": "عینک آفتابی گرد استات",
+      "department": "accessories",
+      "type": "accessories",
+      "price": 2670000,
+      "compare_at": 0,
+      "images": [
+        "prod-21.jpg",
+        "cat-accessories.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "black",
+        "tortoise"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "فریم گرد که با دست از استات ایتالیایی پولیش شده، با لنزهای کتگوری ۳ و پل سوراخ‌کلیدی راحت.",
+      "details": [
+        "استات ماتزوکلی ایتالیایی",
+        "لنز CR-39 کتگوری ۳، محافظت ۱۰۰٪ UV",
+        "پرداخت پولیش دستی",
+        "همراه با کیف چرم"
+      ],
+      "is_new": true,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 79,
+      "released_at": "2026-11-08",
+      "collections": [
+        "the-minimal-collection"
+      ]
+    },
+    {
+      "slug": "leather-strap-watch",
+      "name": "ساعت بند چرم",
+      "department": "accessories",
+      "type": "accessories",
+      "price": 4350000,
+      "compare_at": 0,
+      "images": [
+        "prod-22.jpg",
+        "cat-accessories.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "tan",
+        "black"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "کیس باریک ۳۸ میلی‌متری روی بند چرم ایتالیایی. موتور مکانیکی، صفحهٔ مینیمال و بدون جزئیات اضافه.",
+      "details": [
+        "کیس ۳۸ میلی‌متری استیل مات",
+        "موتور کوارتز سوئیسی",
+        "بند چرم گوسالهٔ ایتالیایی",
+        "مقاوم در برابر آب تا ۵ ATM"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 75,
+      "released_at": "2026-06-18",
+      "collections": [
+        "timeless-classics"
+      ]
+    },
+    {
+      "slug": "minimalist-watch",
+      "name": "ساعت مینیمال",
+      "department": "accessories",
+      "type": "accessories",
+      "price": 3600000,
+      "compare_at": 4500000,
+      "images": [
+        "prod-23.jpg",
+        "cat-accessories.jpg",
+        "story-detail.jpg"
+      ],
+      "color_slugs": [
+        "white",
+        "black"
+      ],
+      "size_slugs": [
+        "free-size"
+      ],
+      "description": "صفحهٔ سفید خالص با کیس استیل مات و بند سیلیکون نرم. به‌قدری سبک که فراموشش کنید و به‌قدری تیز که دیده شود.",
+      "details": [
+        "کیس ۴۰ میلی‌متری استیل مات",
+        "موتور کوارتز ژاپنی",
+        "بند سیلیکون نرم",
+        "مقاوم در برابر آب تا ۳ ATM"
+      ],
+      "is_new": false,
+      "bestseller": false,
+      "in_stock": true,
+      "popularity": 70,
+      "released_at": "2026-03-18",
+      "collections": [
+        "the-minimal-collection"
+      ]
+    }
+  ]
+}
