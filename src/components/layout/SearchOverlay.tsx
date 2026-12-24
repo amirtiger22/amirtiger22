@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
-import { formatPrice, products } from '../../data/products';
+import { products } from '../../data/products';
+import { TYPE_LABELS } from '../../data/labels';
+import { formatPrice, toPersianDigits } from '../../lib/format';
 
-const SUGGESTIONS = ['Wool coat', 'Cashmere', 'Sneakers', 'Leather bag', 'Tailoring'];
+const SUGGESTIONS = ['پالتو پشمی', 'بافت', 'کتانی', 'کیف چرم', 'چرم'];
 
 export default function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -47,13 +49,13 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-ivory" role="dialog" aria-modal="true" aria-label="Search">
+    <div className="fixed inset-0 z-[60] bg-ivory" role="dialog" aria-modal="true" aria-label="جست‌وجو">
       <div className="shell flex h-16 items-center justify-between border-b border-line lg:h-[76px]">
-        <span className="eyebrow">Search</span>
+        <span className="eyebrow">جست‌وجو</span>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close search"
+          aria-label="بستن جست‌وجو"
           className="flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-taupe"
         >
           <X size={20} strokeWidth={1.5} />
@@ -74,15 +76,15 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search for coats, knitwear, shoes…"
-            aria-label="Search products"
+            placeholder="جست‌وجوی پالتو، بافت، کفش…"
+            aria-label="جست‌وجوی محصولات"
             className="w-full bg-transparent font-display text-2xl font-semibold tracking-tight outline-none placeholder:text-ink/25 sm:text-4xl"
           />
         </form>
 
         {!query.trim() && (
           <div className="pt-8">
-            <p className="eyebrow">Popular searches</p>
+            <p className="eyebrow">جست‌وجوهای پرطرفدار</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {SUGGESTIONS.map((term) => (
                 <button key={term} type="button" onClick={() => setQuery(term)} className="chip">
@@ -96,12 +98,10 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         {query.trim() && (
           <div className="pt-8">
             <div className="flex items-baseline justify-between">
-              <p className="eyebrow">
-                {results.length} {results.length === 1 ? 'result' : 'results'}
-              </p>
+              <p className="eyebrow">{toPersianDigits(results.length)} نتیجه</p>
               {results.length > 0 && (
                 <button type="button" onClick={() => submit(query.trim())} className="link-arrow">
-                  View all
+                  مشاهدهٔ همه
                 </button>
               )}
             </div>
@@ -121,11 +121,11 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
                       className="h-20 w-16 shrink-0 bg-mist object-cover"
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-display text-sm font-semibold uppercase tracking-wide3">
+                      <span className="block truncate font-display text-sm font-semibold tracking-wide3">
                         {product.name}
                       </span>
-                      <span className="mt-0.5 block text-xs uppercase tracking-wide3 text-ink/45">
-                        {product.type}
+                      <span className="mt-0.5 block text-xs tracking-wide3 text-ink/45">
+                        {TYPE_LABELS[product.type]}
                       </span>
                     </span>
                     <span className="text-sm text-ink/70">{formatPrice(product.price)}</span>
@@ -136,8 +136,8 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
 
             {results.length === 0 && (
               <p className="mt-6 max-w-md text-sm text-ink/60">
-                Nothing matched “{query}”. Try a fabric, a category or a piece — for example “cashmere” or
-                “boots”.
+                چیزی برای «{query}» پیدا نشد. نام یک پارچه، دسته یا قطعه را امتحان کنید — مثلاً «بافت» یا
+                «کتانی».
               </p>
             )}
           </div>

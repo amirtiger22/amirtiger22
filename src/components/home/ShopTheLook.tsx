@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 const LOOKS = [
-  { image: '/images/look-1.jpg', label: 'Off-duty black', to: '/shop?department=men' },
-  { image: '/images/look-2.jpg', label: 'Cream on cream', to: '/shop?department=women' },
-  { image: '/images/look-3.jpg', label: 'Tonal tailoring', to: '/collections/timeless-classics' },
-  { image: '/images/cat-women.jpg', label: 'The long coat', to: '/product/brown-wool-coat' },
+  { image: '/images/look-1.jpg', label: 'مشکی روزمره', to: '/shop?department=men' },
+  { image: '/images/look-2.jpg', label: 'کرم روی کرم', to: '/shop?department=women' },
+  { image: '/images/look-3.jpg', label: 'خیاطی تک‌رنگ', to: '/collections/timeless-classics' },
+  { image: '/images/cat-women.jpg', label: 'پالتوی بلند', to: '/product/brown-wool-coat' },
 ];
 
 export default function ShopTheLook() {
@@ -17,12 +17,12 @@ export default function ShopTheLook() {
             id="look-heading"
             className="font-display text-lg font-extrabold uppercase tracking-tight sm:text-xl"
           >
-            Shop the look
+            خرید استایل
           </h2>
           <span aria-hidden className="h-px flex-1 bg-line" />
           <Link to="/collections" className="link-arrow group shrink-0">
-            View more
-            <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+            مشاهدهٔ بیشتر
+            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" />
           </Link>
         </div>
 
@@ -45,8 +45,8 @@ export default function ShopTheLook() {
               />
               <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3 opacity-0 transition-all duration-500 ease-luxe group-hover:translate-y-0 group-hover:opacity-100">
                 <span className="inline-flex items-center gap-2 bg-ivory/95 px-3 py-2 text-[10px] font-medium uppercase tracking-wide2 text-ink">
-                  Shop the look
-                  <ArrowRight size={12} />
+                  خرید استایل
+                  <ArrowLeft size={12} />
                 </span>
               </span>
               <span className="sr-only">{look.label}</span>

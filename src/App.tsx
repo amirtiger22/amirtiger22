@@ -33,9 +33,9 @@ export default function App() {
       <ScrollToTop />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-wide2 focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-[11px] focus:uppercase focus:tracking-wide2 focus:text-ivory"
       >
-        Skip to content
+        رفتن به محتوا
       </a>
       <Header />
       <main id="main" className="flex-1">

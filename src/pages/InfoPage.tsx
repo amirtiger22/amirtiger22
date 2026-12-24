@@ -1,159 +1,159 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import NotFound from './NotFound';
 
 type Section = { heading: string; body: string };
 
 const CONTENT: Record<string, { title: string; eyebrow: string; intro: string; sections: Section[] }> = {
   'our-story': {
-    title: 'Our story',
-    eyebrow: 'About Stylist',
+    title: 'داستان ما',
+    eyebrow: 'دربارهٔ استایلیست',
     intro:
-      'Stylist began in 2014 with a single rail in a Copenhagen studio and a stubborn idea: that a wardrobe should be built slowly, from pieces worth repairing.',
+      'استایلیست در سال ۲۰۱۴ با یک رَک لباس در استودیویی در کپنهاگ آغاز شد و با یک ایدهٔ سرسختانه: اینکه کمد لباس باید آهسته ساخته شود، از قطعه‌هایی که ارزش تعمیر دارند.',
     sections: [
       {
-        heading: 'Fewer, better pieces',
-        body: 'We design two collections a year, not twelve. Each style is sampled three times before it goes into production, and anything that does not earn its place in a real wardrobe does not make it to the site.',
+        heading: 'قطعه‌های کمتر، بهتر',
+        body: 'ما سالی دو کالکشن طراحی می‌کنیم، نه دوازده کالکشن. هر استایل پیش از ورود به تولید سه بار نمونه‌سازی می‌شود و هر چیزی که جای خود را در یک کمد واقعی به دست نیاورد، به سایت نمی‌رسد.',
       },
       {
-        heading: 'Natural fibres, traceable mills',
-        body: 'Wool from Biella, cashmere from a single mill in Scotland, silk from Como, leather from vegetable-tanned hides in Tuscany. We publish the mill behind every fabric and visit each one at least once a year.',
+        heading: 'الیاف طبیعی، کارخانه‌های قابل پیگیری',
+        body: 'پشم از بیلا، کشمیر از یک کارخانه در اسکاتلند، ابریشم از کومو، چرم از پوست‌های دباغی‌شدهٔ گیاهی در توسکانی. ما کارخانهٔ پشت هر پارچه را اعلام می‌کنیم و سالی دست‌کم یک بار از هر کدام بازدید می‌کنیم.',
       },
       {
-        heading: 'Made to be repaired',
-        body: 'Every piece of outerwear and leather goods comes with a lifetime repair promise. Send it back and our atelier will re-stitch, re-line or re-sole it — because the most sustainable garment is the one you already own.',
+        heading: 'ساخته‌شده برای تعمیر',
+        body: 'هر قطعهٔ پوشاک بیرونی و هر محصول چرمی با تعهد تعمیر مادام‌العمر ارائه می‌شود. آن را برای ما بفرستید تا آتلیهٔ ما دوباره دوخت، آستری یا کف آن را بازسازی کند — چون پایدارترین لباس همان است که پیش‌تر دارید.',
       },
     ],
   },
   contact: {
-    title: 'Contact us',
-    eyebrow: 'Client care',
+    title: 'تماس با ما',
+    eyebrow: 'پشتیبانی مشتریان',
     intro:
-      'Our client care team answers within one working day. For sizing advice, repairs or an order question, write to us — a person reads every message.',
+      'تیم پشتیبانی مشتریان ما ظرف یک روز کاری پاسخ می‌دهد. برای راهنمایی سایز، تعمیر یا پرسشی دربارهٔ سفارش، برای ما بنویسید — یک انسان هر پیام را می‌خواند.',
     sections: [
-      { heading: 'Studio', body: 'Refshalevej 163A, 1432 Copenhagen K, Denmark' },
-      { heading: 'Email', body: 'care@stylist.example — Monday to Friday, 9:00–17:00 CET' },
-      { heading: 'Telephone', body: '+45 32 96 00 00 — Monday to Friday, 10:00–16:00 CET' },
+      { heading: 'استودیو', body: 'خیابان رفشاله‌وی ۱۶۳، ۱۴۳۲ کپنهاگ، دانمارک' },
+      { heading: 'ایمیل', body: 'care@stylist.example — دوشنبه تا جمعه، ۹:۰۰ تا ۱۷:۰۰ به وقت اروپای مرکزی' },
+      { heading: 'تلفن', body: '+45 32 96 00 00 — دوشنبه تا جمعه، ۱۰:۰۰ تا ۱۶:۰۰ به وقت اروپای مرکزی' },
     ],
   },
   shipping: {
-    title: 'Shipping',
-    eyebrow: 'Delivery',
-    intro: 'Orders are dispatched from Copenhagen within 24 hours, Monday to Friday.',
+    title: 'ارسال و تحویل',
+    eyebrow: 'تحویل',
+    intro: 'سفارش‌ها از کپنهاگ ظرف ۲۴ ساعت، دوشنبه تا جمعه ارسال می‌شوند.',
     sections: [
       {
-        heading: 'Rates',
-        body: 'Complimentary standard shipping on all orders over $75. Below that, standard delivery is $8. Express delivery is $18 and arrives in 1–2 working days.',
+        heading: 'هزینه‌ها',
+        body: 'ارسال استاندارد برای همهٔ سفارش‌های بالای ۲ میلیون تومان رایگان است. برای سفارش‌های کمتر، هزینهٔ ارسال استاندارد ۸۰ هزار تومان است. ارسال سریع ۱۸۰ هزار تومان است و در ۱ تا ۲ روز کاری می‌رسد.',
       },
       {
-        heading: 'Where we ship',
-        body: 'We ship to 40 countries across Europe, North America, Asia and Australia. Duties and taxes are calculated at checkout for EU, UK and US destinations.',
+        heading: 'مقاصد ارسال',
+        body: 'ما به ۴۰ کشور در اروپا، آمریکای شمالی، آسیا و استرالیا ارسال می‌کنیم. عوارض و مالیات برای مقاصد اتحادیهٔ اروپا، بریتانیا و آمریکا در مرحلهٔ تکمیل خرید محاسبه می‌شود.',
       },
       {
-        heading: 'Tracking',
-        body: 'You will receive a tracking link as soon as your parcel leaves the studio. Parcels are carbon-offset and packed in recycled, plastic-free materials.',
+        heading: 'پیگیری مرسوله',
+        body: 'به محض خروج مرسوله از استودیو، پیوند پیگیری برای شما ارسال می‌شود. مرسوله‌ها با جبران کربن و در بسته‌بندی بازیافتی و بدون پلاستیک ارسال می‌شوند.',
       },
     ],
   },
   returns: {
-    title: 'Returns',
-    eyebrow: '30-day returns',
-    intro: 'If a piece is not right, send it back within 30 days — unworn, with tags attached.',
+    title: 'مرجوعی',
+    eyebrow: 'مرجوعی تا ۳۰ روز',
+    intro: 'اگر قطعه‌ای مناسب نبود، ظرف ۳۰ روز آن را بازگردانید — استفاده‌نشده و با برچسب‌های متصل.',
     sections: [
       {
-        heading: 'How to return',
-        body: 'Open your order in the account area and choose “Return items”, or write to care@stylist.example with your order number. We will email a prepaid label for EU, UK and US addresses.',
+        heading: 'نحوهٔ مرجوع کردن',
+        body: 'سفارش خود را در بخش حساب باز کنید و «مرجوع کردن اقلام» را انتخاب کنید، یا با شمارهٔ سفارش به care@stylist.example بنویسید. ما یک برچسب پیش‌پرداخت‌شده برای نشانی‌های اتحادیهٔ اروپا، بریتانیا و آمریکا ایمیل می‌کنیم.',
       },
       {
-        heading: 'Refunds',
-        body: 'Refunds are issued to the original payment method within five working days of the parcel arriving at our warehouse. Original shipping is refunded on faulty items only.',
+        heading: 'بازپرداخت',
+        body: 'بازپرداخت ظرف پنج روز کاری پس از رسیدن مرسوله به انبار ما، به روش پرداخت اولیه انجام می‌شود. هزینهٔ ارسال اولیه تنها برای اقلام معیوب بازگردانده می‌شود.',
       },
       {
-        heading: 'Exchanges',
-        body: 'Exchanges for a different size are free. Place a new order and return the original — we will refund it as soon as it is scanned by the carrier.',
+        heading: 'تعویض',
+        body: 'تعویض برای سایز دیگر رایگان است. سفارش تازه‌ای ثبت کنید و سفارش اولیه را بازگردانید — به‌محض اینکه شرکت حمل آن را اسکن کند، مبلغ را بازمی‌گردانیم.',
       },
     ],
   },
   'size-guide': {
-    title: 'Size guide',
-    eyebrow: 'Fit',
+    title: 'راهنمای سایز',
+    eyebrow: 'تن‌خور',
     intro:
-      'Our clothing is cut with a relaxed, modern line. If you are between sizes and prefer a closer fit, take the smaller size.',
+      'پوشاک ما با فرمی راحت و امروزی برش می‌خورد. اگر میان دو سایز هستید و تن‌خور نزدیک‌تری می‌پسندید، سایز کوچک‌تر را انتخاب کنید.',
     sections: [
       {
-        heading: 'Womenswear',
-        body: 'XS — UK 6 / EU 34 · S — UK 8 / EU 36 · M — UK 10 / EU 38 · L — UK 12 / EU 40 · XL — UK 14 / EU 42',
+        heading: 'پوشاک زنانه',
+        body: 'XS — بریتانیا ۶ / اروپا ۳۴ · S — بریتانیا ۸ / اروپا ۳۶ · M — بریتانیا ۱۰ / اروپا ۳۸ · L — بریتانیا ۱۲ / اروپا ۴۰ · XL — بریتانیا ۱۴ / اروپا ۴۲',
       },
       {
-        heading: 'Menswear',
-        body: 'XS — chest 86cm · S — chest 92cm · M — chest 98cm · L — chest 104cm · XL — chest 110cm',
+        heading: 'پوشاک مردانه',
+        body: 'XS — دور سینه ۸۶ سانتی‌متر · S — ۹۲ سانتی‌متر · M — ۹۸ سانتی‌متر · L — ۱۰۴ سانتی‌متر · XL — ۱۱۰ سانتی‌متر',
       },
       {
-        heading: 'Footwear',
-        body: 'Our shoes run true to size in EU sizing. If you are a half size, take the size up for boots and the size down for loafers.',
+        heading: 'کفش',
+        body: 'کفش‌های ما با سایزبندی اروپا اندازهٔ واقعی دارند. اگر سایزتان نیم است، برای بوت‌ها سایز بزرگ‌تر و برای لافرها سایز کوچک‌تر را انتخاب کنید.',
       },
     ],
   },
   faqs: {
-    title: 'FAQs',
-    eyebrow: 'Help',
-    intro: 'The questions our client care team answers most often.',
+    title: 'سوالات متداول',
+    eyebrow: 'راهنما',
+    intro: 'پرسش‌هایی که تیم پشتیبانی مشتریان ما بیشتر از همه پاسخ می‌دهد.',
     sections: [
       {
-        heading: 'When will my order arrive?',
-        body: 'Standard delivery takes 2–4 working days in Europe and 3–6 working days elsewhere. Express orders placed before 14:00 CET ship the same day.',
+        heading: 'سفارش من چه زمانی می‌رسد؟',
+        body: 'ارسال استاندارد در اروپا ۲ تا ۴ روز کاری و در سایر نقاط ۳ تا ۶ روز کاری طول می‌کشد. سفارش‌های سریع که پیش از ساعت ۱۴:۰۰ به وقت اروپای مرکزی ثبت شوند، همان روز ارسال می‌شوند.',
       },
       {
-        heading: 'Do you restock sold-out pieces?',
-        body: 'Core styles are restocked twice a year. Seasonal colours and sale pieces are produced once and not repeated.',
+        heading: 'قطعه‌های تمام‌شده دوباره تأمین می‌شوند؟',
+        body: 'استایل‌های اصلی سالی دو بار تأمین مجدد می‌شوند. رنگ‌های فصلی و اقلام حراج فقط یک بار تولید می‌شوند و تکرار نمی‌شوند.',
       },
       {
-        heading: 'Can I change my order after placing it?',
-        body: 'Write to us within one hour of ordering and we will adjust the size, colour or address before dispatch.',
+        heading: 'می‌توانم پس از ثبت سفارش آن را تغییر دهم؟',
+        body: 'ظرف یک ساعت پس از ثبت سفارش برای ما بنویسید تا پیش از ارسال، سایز، رنگ یا آدرس را اصلاح کنیم.',
       },
       {
-        heading: 'How do I care for knitwear?',
-        body: 'Hand wash cold with a pH-neutral detergent, press water out in a towel and dry flat. Never hang knitwear — it will stretch at the shoulder.',
+        heading: 'چگونه از بافت نگهداری کنم؟',
+        body: 'با آب سرد و شویندهٔ خنثی به‌صورت دستی بشویید، آب را در حوله‌ای بگیرید و به‌صورت صاف خشک کنید. بافت را هرگز آویزان نکنید — در ناحیهٔ شانه کش می‌آید.',
       },
     ],
   },
   privacy: {
-    title: 'Privacy policy',
-    eyebrow: 'Legal',
+    title: 'حریم خصوصی',
+    eyebrow: 'حقوقی',
     intro:
-      'This demo storefront does not send personal data to a server. Cart, wishlist and demo orders are stored in your browser only.',
+      'این فروشگاه آزمایشی هیچ اطلاعات شخصی را به سرور ارسال نمی‌کند. سبد خرید، علاقه‌مندی‌ها و سفارش‌های آزمایشی فقط در مرورگر شما ذخیره می‌شوند.',
     sections: [
       {
-        heading: 'What we collect',
-        body: 'Nothing beyond what you type into the forms on this demo: cart contents, saved pieces and demo order details are written to your browser’s local storage so the experience survives a refresh.',
+        heading: 'چه اطلاعاتی جمع‌آوری می‌شود',
+        body: 'چیزی بیش از آنچه در فرم‌های این نسخهٔ آزمایشی می‌نویسید جمع نمی‌شود: محتوای سبد خرید، قطعه‌های ذخیره‌شده و جزئیات سفارش آزمایشی در حافظهٔ محلی مرورگر شما نوشته می‌شود تا تجربه پس از بازخوانی صفحه باقی بماند.',
       },
       {
-        heading: 'Cookies',
-        body: 'No advertising or analytics cookies are set by this demo. Your browser’s local storage is used for cart and wishlist state.',
+        heading: 'کوکی‌ها',
+        body: 'این نسخهٔ آزمایشی هیچ کوکی تبلیغاتی یا آماری تنظیم نمی‌کند. حافظهٔ محلی مرورگر شما فقط برای وضعیت سبد خرید و علاقه‌مندی‌ها استفاده می‌شود.',
       },
       {
-        heading: 'Your rights',
-        body: 'You can clear all demo data at any time by clearing this site’s storage in your browser settings.',
+        heading: 'حقوق شما',
+        body: 'می‌توانید هر زمان همهٔ داده‌های آزمایشی را با پاک کردن حافظهٔ این سایت در تنظیمات مرورگر خود حذف کنید.',
       },
     ],
   },
   terms: {
-    title: 'Terms & conditions',
-    eyebrow: 'Legal',
-    intro: 'The short version: this is a demonstration storefront, not a live shop.',
+    title: 'شرایط و قوانین',
+    eyebrow: 'حقوقی',
+    intro: 'خلاصهٔ کوتاه: این یک فروشگاه نمایشی است، نه یک فروشگاه واقعی.',
     sections: [
       {
-        heading: 'Demonstration only',
-        body: 'STYLIST is a design demonstration. No payment is processed, no order is fulfilled and no goods are shipped. Checkout is simulated end to end.',
+        heading: 'فقط برای نمایش',
+        body: 'STYLIST یک نمایش طراحی است. هیچ پرداختی انجام نمی‌شود، هیچ سفارشی تکمیل و هیچ کالایی ارسال نمی‌شود. فرایند تکمیل خرید به‌طور کامل شبیه‌سازی شده است.',
       },
       {
-        heading: 'Product information',
-        body: 'Names, prices, fabrics and measurements are illustrative. Any resemblance to a real product catalogue is intentional in style, not in commerce.',
+        heading: 'اطلاعات محصول',
+        body: 'نام‌ها، قیمت‌ها، پارچه‌ها و اندازه‌ها جنبهٔ نمایشی دارند. هر شباهتی به یک کاتالوگ واقعی در سبک عمدی است، نه در تجارت.',
       },
       {
-        heading: 'Liability',
-        body: 'The demo is provided as-is for evaluation and design review purposes.',
+        heading: 'مسئولیت',
+        body: 'این نسخهٔ آزمایشی «همان‌گونه که هست» برای ارزیابی و بازبینی طراحی ارائه می‌شود.',
       },
     ],
   },
@@ -177,7 +177,7 @@ export default function InfoPage() {
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/55">{content.intro}</p>
 
-          <nav aria-label="Help pages" className="mt-8 space-y-2 border-t border-line pt-5">
+          <nav aria-label="صفحات راهنما" className="mt-8 space-y-2 border-t border-line pt-5">
             {Object.entries(CONTENT).map(([key, item]) => (
               <Link
                 key={key}
@@ -211,10 +211,10 @@ export default function InfoPage() {
                 setMessage('');
               }}
             >
-              <h2 className="text-[11px] font-semibold uppercase tracking-luxe">Send a message</h2>
+              <h2 className="text-[11px] font-semibold uppercase tracking-luxe">ارسال پیام</h2>
               <label className="mt-4 block">
                 <span className="mb-2 block text-[10px] font-semibold uppercase tracking-wide2 text-ink/45">
-                  Message
+                  پیام
                 </span>
                 <textarea
                   value={message}
@@ -225,24 +225,24 @@ export default function InfoPage() {
                   rows={4}
                   required
                   className="w-full border border-line bg-ivory px-3 py-2 text-sm outline-none focus:border-ink"
-                  placeholder="How can we help?"
+                  placeholder="چطور می‌توانیم کمک کنیم؟"
                 />
               </label>
               <button type="submit" className="btn-dark mt-4">
-                Send message
-                <ArrowRight size={15} />
+                ارسال پیام
+                <ArrowLeft size={15} />
               </button>
               {sent && (
                 <p className="mt-3 text-[11px] text-ink/55">
-                  Thanks — in a live shop this would reach the studio. The demo does not send email.
+                  ممنون — در یک فروشگاه واقعی این پیام به استودیو می‌رسید. نسخهٔ آزمایشی ایمیلی ارسال نمی‌کند.
                 </p>
               )}
             </form>
           )}
 
           <Link to="/shop" className="link-arrow mt-10 inline-flex">
-            Continue shopping
-            <ArrowRight size={14} />
+            ادامهٔ خرید
+            <ArrowLeft size={14} />
           </Link>
         </div>
       </div>

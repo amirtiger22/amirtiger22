@@ -11,7 +11,7 @@ const ICONS = {
 
 export default function ServiceStrip() {
   return (
-    <section aria-label="Store services" className="border-y border-line bg-ivory">
+    <section aria-label="خدمات فروشگاه" className="border-y border-line bg-ivory">
       <div className="shell grid grid-cols-2 lg:grid-cols-4">
         {SERVICE_ITEMS.map((item, index) => {
           const Icon = ICONS[item.icon];
@@ -19,8 +19,8 @@ export default function ServiceStrip() {
             <Link
               key={item.label}
               to={item.to}
-              className={`group flex items-center gap-3 border-line py-5 pr-3 transition-colors hover:bg-mist/60 sm:gap-4 sm:py-6 lg:border-b-0 lg:border-r lg:px-6 lg:last:border-r-0 ${
-                index % 2 === 0 ? 'border-r' : ''
+              className={`group flex items-center gap-3 border-line py-5 pe-3 transition-colors hover:bg-mist/60 sm:gap-4 sm:py-6 lg:border-b-0 lg:border-e lg:px-6 lg:last:border-e-0 ${
+                index % 2 === 0 ? 'border-e' : ''
               } ${index < 2 ? 'border-b' : ''}`}
             >
               <Icon

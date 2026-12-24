@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import type { Product } from '../../data/products';
 import ProductCard from './ProductCard';
 
@@ -35,7 +35,7 @@ export function SectionHeader({ eyebrow, title, id, linkLabel, linkTo, className
       {linkLabel && linkTo && (
         <Link to={linkTo} className="link-arrow group pb-1">
           {linkLabel}
-          <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" />
         </Link>
       )}
     </div>

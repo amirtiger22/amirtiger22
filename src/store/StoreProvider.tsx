@@ -113,7 +113,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         }
         return [...current, { productId: product.id, size, color, qty }];
       });
-      notify('Added to your bag', `${product.name} · ${size} · ${color}`, product.images[0]);
+      notify('به سبد خرید اضافه شد', `${product.name} · ${size} · ${color}`, product.images[0]);
     },
     [notify],
   );
@@ -140,7 +140,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setWishlist((current) => {
         const saved = current.includes(id);
         const product = getProductById(id);
-        notify(saved ? 'Removed from wishlist' : 'Saved to wishlist', product?.name, product?.images[0]);
+        notify(saved ? 'از علاقه‌مندی‌ها حذف شد' : 'به علاقه‌مندی‌ها اضافه شد', product?.name, product?.images[0]);
         return saved ? current.filter((item) => item !== id) : [...current, id];
       });
     },

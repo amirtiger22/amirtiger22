@@ -1,34 +1,32 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
-import { formatPrice, priceBounds, products } from '../data/products';
+import { priceBounds, products } from '../data/products';
+import { formatNumber, formatPrice, toPersianDigits } from '../lib/format';
+import { DEPARTMENT_LABELS, SORT_LABELS, TYPE_LABELS } from '../data/labels';
 import ProductCard from '../components/product/ProductCard';
 import { COLLECTIONS } from '../data/site';
 
 const DEPARTMENTS = [
-  { value: 'all', label: 'All' },
-  { value: 'women', label: 'Women' },
-  { value: 'men', label: 'Men' },
-  { value: 'shoes', label: 'Shoes' },
-  { value: 'bags', label: 'Bags' },
-  { value: 'accessories', label: 'Accessories' },
+  { value: 'all', label: 'همه' },
+  { value: 'women', label: DEPARTMENT_LABELS.women },
+  { value: 'men', label: DEPARTMENT_LABELS.men },
+  { value: 'shoes', label: DEPARTMENT_LABELS.shoes },
+  { value: 'bags', label: DEPARTMENT_LABELS.bags },
+  { value: 'accessories', label: DEPARTMENT_LABELS.accessories },
 ];
 
 const SORTS = [
-  { value: 'featured', label: 'Featured' },
-  { value: 'newest', label: 'Newest' },
-  { value: 'popular', label: 'Best selling' },
-  { value: 'price-asc', label: 'Price: low to high' },
-  { value: 'price-desc', label: 'Price: high to low' },
+  { value: 'featured', label: SORT_LABELS.featured },
+  { value: 'newest', label: SORT_LABELS.newest },
+  { value: 'popular', label: SORT_LABELS.popular },
+  { value: 'price-asc', label: SORT_LABELS['price-asc'] },
+  { value: 'price-desc', label: SORT_LABELS['price-desc'] },
 ];
 
 const TITLES: Record<string, string> = {
-  all: 'The Collection',
-  women: 'Women',
-  men: 'Men',
-  shoes: 'Shoes',
-  bags: 'Bags',
-  accessories: 'Accessories',
+  all: 'کالکشن',
+  ...DEPARTMENT_LABELS,
 };
 
 export default function Shop() {
@@ -124,7 +122,7 @@ export default function Shop() {
 
   const filterPanel = (
     <div className="space-y-8">
-      <FilterGroup title="Department">
+      <FilterGroup title="دسته‌بندی">
         <div className="flex flex-wrap gap-1.5">
           {DEPARTMENTS.map((item) => (
             <button
@@ -140,7 +138,7 @@ export default function Shop() {
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Category">
+      <FilterGroup title="نوع محصول">
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -148,7 +146,7 @@ export default function Shop() {
             aria-pressed={type === 'all'}
             className={`chip ${type === 'all' ? 'chip-active' : ''}`}
           >
-            All
+            همه
           </button>
           {typeOptions.map((option) => (
             <button
@@ -158,13 +156,13 @@ export default function Shop() {
               aria-pressed={type === option}
               className={`chip ${type === option ? 'chip-active' : ''}`}
             >
-              {option}
+              {TYPE_LABELS[option]}
             </button>
           ))}
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Size">
+      <FilterGroup title="سایز">
         <div className="flex flex-wrap gap-1.5">
           {sizeOptions.map((size) => (
             <button
@@ -178,13 +176,13 @@ export default function Shop() {
                   : 'border-line text-ink/70 hover:border-ink/40'
               }`}
             >
-              {size}
+              {toPersianDigits(size)}
             </button>
           ))}
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Colour">
+      <FilterGroup title="رنگ">
         <div className="flex flex-wrap gap-2">
           {colorOptions.map((color) => (
             <button
@@ -203,24 +201,24 @@ export default function Shop() {
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Price">
+      <FilterGroup title="قیمت">
         <input
           type="range"
           min={priceBounds.min}
           max={priceBounds.max}
-          step={5}
+          step={100000}
           value={maxPrice}
           onChange={(event) => setMaxPrice(Number(event.target.value))}
-          aria-label="Maximum price"
+          aria-label="حداکثر قیمت"
           className="w-full accent-ink"
         />
         <div className="mt-1 flex justify-between text-[10px] uppercase tracking-wide3 text-ink/45">
           <span>{formatPrice(priceBounds.min)}</span>
-          <span>Up to {formatPrice(maxPrice)}</span>
+          <span>تا {formatPrice(maxPrice)}</span>
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Collection">
+      <FilterGroup title="کالکشن">
         <div className="flex flex-wrap gap-1.5">
           {COLLECTIONS.map((item) => (
             <button
@@ -237,7 +235,7 @@ export default function Shop() {
       </FilterGroup>
 
       <button type="button" onClick={resetAll} className="link-arrow">
-        Reset all filters
+        پاک کردن همهٔ فیلترها
       </button>
     </div>
   );
@@ -246,26 +244,26 @@ export default function Shop() {
     <div className="bg-ivory">
       <div className="border-b border-line">
         <div className="shell py-9 lg:py-14">
-          <nav aria-label="Breadcrumb" className="text-[10px] uppercase tracking-wide3 text-ink/40">
+          <nav aria-label="مسیر صفحه" className="text-[10px] uppercase tracking-wide3 text-ink/40">
             <Link to="/" className="transition-colors hover:text-ink">
-              Home
+              خانه
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-ink/70">{saleOnly ? 'Sale' : TITLES[department] ?? 'Shop'}</span>
+            <span className="text-ink/70">{saleOnly ? 'حراج' : TITLES[department] ?? 'فروشگاه'}</span>
           </nav>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="font-display text-[clamp(2rem,4vw,3.2rem)] font-extrabold uppercase leading-none tracking-tight">
-                {saleOnly ? 'Sale' : query ? `“${query}”` : TITLES[department] ?? 'Shop'}
+                {saleOnly ? 'حراج' : query ? `«${query}»` : TITLES[department] ?? 'فروشگاه'}
               </h1>
               <p className="mt-3 max-w-md text-[13px] leading-relaxed text-ink/55">
                 {saleOnly
-                  ? 'Final markdowns on archive colours and last sizes.'
-                  : 'Considered pieces in natural fibres — designed to be worn for years, not seasons.'}
+                  ? 'تخفیف‌های پایانی روی رنگ‌های آرشیوی و آخرین سایزها.'
+                  : 'قطعه‌هایی سنجیده از الیاف طبیعی — دوخته‌شده برای سال‌ها، نه یک فصل.'}
               </p>
             </div>
             <p className="text-[11px] uppercase tracking-wide3 text-ink/45">
-              {results.length} {results.length === 1 ? 'piece' : 'pieces'}
+              {formatNumber(results.length)} محصول
             </p>
           </div>
         </div>
@@ -275,10 +273,10 @@ export default function Shop() {
         <aside className="hidden lg:block">
           <div className="sticky top-24">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-[11px] font-semibold uppercase tracking-luxe">Filters</h2>
+              <h2 className="text-[11px] font-semibold uppercase tracking-luxe">فیلترها</h2>
               {activeCount > 0 && (
                 <button type="button" onClick={resetAll} className="text-[10px] uppercase tracking-wide3 text-ink/45 hover:text-coral">
-                  Clear ({activeCount})
+                  پاک کردن ({toPersianDigits(activeCount)})
                 </button>
               )}
             </div>
@@ -294,20 +292,20 @@ export default function Shop() {
               className="inline-flex items-center gap-2 border border-line px-3 py-2 text-[10px] uppercase tracking-wide2 transition-colors hover:border-ink lg:hidden"
             >
               <SlidersHorizontal size={14} />
-              Filters
-              {activeCount > 0 && <span className="text-coral">({activeCount})</span>}
+              فیلترها
+              {activeCount > 0 && <span className="text-coral">({toPersianDigits(activeCount)})</span>}
             </button>
 
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               <label htmlFor="sort" className="hidden text-[10px] uppercase tracking-wide3 text-ink/45 sm:block">
-                Sort
+                مرتب‌سازی بر اساس
               </label>
               <div className="relative">
                 <select
                   id="sort"
                   value={sort}
                   onChange={(event) => setParam('sort', event.target.value)}
-                  className="appearance-none border border-line bg-ivory py-2 pl-3 pr-8 text-[11px] uppercase tracking-wide3 outline-none transition-colors hover:border-ink focus:border-ink"
+                  className="appearance-none border border-line bg-ivory py-2 ps-3 pe-8 text-[11px] uppercase tracking-wide3 outline-none transition-colors hover:border-ink focus:border-ink"
                 >
                   {SORTS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -318,7 +316,7 @@ export default function Shop() {
                 <ChevronDown
                   size={13}
                   aria-hidden
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink/50"
+                  className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-ink/50"
                 />
               </div>
             </div>
@@ -328,12 +326,12 @@ export default function Shop() {
             <div className="mb-5 flex flex-wrap items-center gap-2">
               {query && (
                 <button type="button" onClick={() => setParam('q', '')} className="chip chip-active">
-                  “{query}” <X size={11} />
+                  «{query}» <X size={11} />
                 </button>
               )}
               {sizes.map((size) => (
                 <button key={size} type="button" onClick={() => toggle(size, sizes, setSizes)} className="chip chip-active">
-                  Size {size} <X size={11} />
+                  سایز {toPersianDigits(size)} <X size={11} />
                 </button>
               ))}
               {colors.map((color) => (
@@ -352,12 +350,12 @@ export default function Shop() {
             </div>
           ) : (
             <div className="border border-line px-6 py-20 text-center">
-              <p className="font-serif text-2xl">Nothing matches those filters</p>
+              <p className="font-serif text-2xl">هیچ محصولی با این فیلترها پیدا نشد</p>
               <p className="mx-auto mt-3 max-w-sm text-sm text-ink/55">
-                Try widening the price range or clearing a size — the collection is small on purpose.
+                محدودهٔ قیمت را بازتر کنید یا یکی از سایزها را بردارید — کالکشن عمداً کوچک است.
               </p>
               <button type="button" onClick={resetAll} className="btn-dark mt-6">
-                Clear filters
+                پاک کردن فیلترها
               </button>
             </div>
           )}
@@ -374,17 +372,17 @@ export default function Shop() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Filters"
-          className={`absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-ivory transition-transform duration-400 ease-luxe ${
-            filtersOpen ? 'translate-x-0' : '-translate-x-full'
+          aria-label="فیلترها"
+          className={`absolute inset-y-0 start-0 flex w-[88%] max-w-sm flex-col bg-ivory transition-transform duration-400 ease-luxe ${
+            filtersOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 className="text-[11px] font-semibold uppercase tracking-luxe">Filters</h2>
+            <h2 className="text-[11px] font-semibold uppercase tracking-luxe">فیلترها</h2>
             <button
               type="button"
               onClick={() => setFiltersOpen(false)}
-              aria-label="Close filters"
+              aria-label="بستن فیلترها"
               className="flex h-9 w-9 items-center justify-center"
             >
               <X size={18} strokeWidth={1.5} />
@@ -393,7 +391,7 @@ export default function Shop() {
           <div className="flex-1 overflow-y-auto px-5 py-6">{filterPanel}</div>
           <div className="border-t border-line px-5 py-4">
             <button type="button" onClick={() => setFiltersOpen(false)} className="btn-dark w-full">
-              Show {results.length} pieces
+              نمایش {formatNumber(results.length)} محصول
             </button>
           </div>
         </div>

@@ -7,10 +7,10 @@ export default function BestSellers() {
       <div className="shell">
         <div className="reveal">
           <SectionHeader
-            eyebrow="Most Wanted"
+            eyebrow="پرطرفدارترین‌ها"
             id="best-sellers-heading"
-            title="Best Sellers"
-            linkLabel="Shop all"
+            title="پرفروش‌ها"
+            linkLabel="مشاهدهٔ همه"
             linkTo="/shop?sort=popular"
           />
         </div>

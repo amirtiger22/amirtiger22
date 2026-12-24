@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpLeft } from 'lucide-react';
 import { CATEGORY_TILES } from '../../data/site';
 import { SectionHeader } from '../product/ProductGrid';
 
@@ -18,9 +18,9 @@ export default function CategoryGrid() {
       <div className="shell">
         <div className="reveal">
           <SectionHeader
-            eyebrow="Shop by Category"
+            eyebrow="خرید بر اساس دسته"
             id="categories-heading"
-            title="Find Your Silhouette"
+            title="سیلوئت خود را پیدا کنید"
           />
         </div>
 
@@ -51,7 +51,7 @@ export default function CategoryGrid() {
                   </span>
                 </span>
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ivory/40 text-ivory transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-navy">
-                  <ArrowUpRight size={15} strokeWidth={1.6} />
+                  <ArrowUpLeft size={15} strokeWidth={1.6} />
                 </span>
               </span>
             </Link>

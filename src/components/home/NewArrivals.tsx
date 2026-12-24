@@ -8,15 +8,15 @@ export default function NewArrivals() {
       <div className="shell">
         <div className="reveal">
           <SectionHeader
-            eyebrow="Just Arrived"
+            eyebrow="تازه رسیده"
             id="new-arrivals-heading"
-            title="New Season. New Style."
-            linkLabel="View all"
+            title="فصل تازه، استایل تازه."
+            linkLabel="مشاهدهٔ همه"
             linkTo="/shop?sort=newest"
           />
         </div>
         <div className="mt-7 lg:mt-9">
-          <ProductCarousel products={newArrivals} label="New arrivals" />
+          <ProductCarousel products={newArrivals} label="جدیدترین محصولات" />
         </div>
       </div>
     </section>

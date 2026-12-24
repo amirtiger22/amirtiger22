@@ -1,11 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import '@fontsource-variable/archivo';
-import '@fontsource-variable/inter';
-import '@fontsource/cormorant-garamond/400.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource-variable/vazirmatn';
 import './index.css';
 import App from './App';
 import { StoreProvider } from './store/StoreProvider';

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Instagram, Youtube } from 'lucide-react';
+import { ArrowLeft, Instagram, Youtube } from 'lucide-react';
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../../data/site';
+import { toPersianDigits } from '../../lib/format';
 
 export default function Footer() {
   return (
@@ -15,8 +16,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-ivory/60">
-              A modern fashion house built on considered design, natural fabrics and pieces made to be worn
-              for years — not seasons.
+              خانهٔ مدی مدرن که بر طراحیِ سنجیده، پارچه‌های طبیعی و قطعه‌هایی بنا شده که برای سال‌ها
+              پوشیده می‌شوند — نه فقط برای یک فصل.
             </p>
 
             <div className="mt-8 flex items-center gap-5">
@@ -26,7 +27,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-[10px] uppercase tracking-wide2 text-ivory/70 transition-colors hover:text-gold"
+                  className="text-[10px] tracking-wide2 text-ivory/70 transition-colors hover:text-gold"
                 >
                   {social.label}
                 </a>
@@ -35,7 +36,7 @@ export default function Footer() {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="Instagram"
+                aria-label="اینستاگرام"
                 className="text-ivory/50 transition-colors hover:text-gold"
               >
                 <Instagram size={16} strokeWidth={1.5} />
@@ -44,7 +45,7 @@ export default function Footer() {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="YouTube"
+                aria-label="یوتیوب"
                 className="text-ivory/50 transition-colors hover:text-gold"
               >
                 <Youtube size={16} strokeWidth={1.5} />
@@ -55,7 +56,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
-                <h3 className="text-[10px] font-semibold uppercase tracking-luxe text-ivory/45">
+                <h3 className="text-[10px] font-semibold tracking-luxe text-ivory/45">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -76,11 +77,11 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-6 border-t border-ivory/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <Link to="/#newsletter" className="group inline-flex items-center gap-3 text-[11px] uppercase tracking-wide2 text-ivory/75 transition-colors hover:text-gold">
-            Join the newsletter
-            <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+          <Link to="/#newsletter" className="group inline-flex items-center gap-3 text-[11px] tracking-wide2 text-ivory/75 transition-colors hover:text-gold">
+            عضویت در خبرنامه
+            <ArrowLeft size={14} className="transition-transform duration-300 group-hover:-translate-x-1" />
           </Link>
-          <div className="flex items-center gap-2" aria-label="Accepted payment methods">
+          <div className="flex items-center gap-2" aria-label="روش‌های پرداخت پذیرفته‌شده">
             {['VISA', 'MC', 'AMEX', 'PAY'].map((method) => (
               <span
                 key={method}
@@ -92,9 +93,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 text-[10px] uppercase tracking-wide2 text-ivory/35 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Stylist. All rights reserved.</p>
-          <p>Designed in Copenhagen · Shipped worldwide</p>
+        <div className="mt-8 flex flex-col gap-2 text-[10px] tracking-wide2 text-ivory/35 sm:flex-row sm:justify-between">
+          <p>© {toPersianDigits(new Date().getFullYear())} استایلیست. تمامی حقوق محفوظ است.</p>
+          <p>طراحی در کپنهاگ · ارسال به سراسر جهان</p>
         </div>
       </div>
     </footer>

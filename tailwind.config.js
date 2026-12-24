@@ -14,16 +14,20 @@ export default {
         sand: '#e8e0d4',
         line: '#e3dfd7',
         mist: '#f2efe9',
+        espresso: '#171310',
+        cocoa: '#241c17',
+        cream: '#f4ece0',
+        brass: '#c1a173',
       },
       fontFamily: {
-        display: ['"Archivo Variable"', 'Archivo', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        display: ['"Vazirmatn Variable"', 'Vazirmatn', 'system-ui', 'sans-serif'],
+        sans: ['"Vazirmatn Variable"', 'Vazirmatn', 'system-ui', 'sans-serif'],
+        serif: ['"Vazirmatn Variable"', 'Vazirmatn', 'Georgia', 'serif'],
       },
       letterSpacing: {
-        luxe: '0.22em',
-        wide2: '0.16em',
-        wide3: '0.12em',
+        luxe: '0.06em',
+        wide2: '0.03em',
+        wide3: '0.01em',
       },
       maxWidth: {
         shell: '1560px',
@@ -46,7 +50,7 @@ export default {
         },
         marquee: {
           '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(50%)' },
         },
       },
       animation: {

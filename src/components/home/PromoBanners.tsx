@@ -3,7 +3,7 @@ import { Globe, Tag } from 'lucide-react';
 
 export default function PromoBanners() {
   return (
-    <section aria-label="Current offers" className="bg-ivory pb-16 lg:pb-24">
+    <section aria-label="پیشنهادهای فعال" className="bg-ivory pb-16 lg:pb-24">
       <div className="shell grid gap-3 lg:grid-cols-2 lg:gap-4">
         <Link
           to="/shop?sale=1"
@@ -14,10 +14,10 @@ export default function PromoBanners() {
           </span>
           <span>
             <span className="block text-[9px] font-medium uppercase tracking-luxe text-ivory/55">
-              Limited time offer
+              پیشنهاد محدود
             </span>
             <span className="mt-1.5 block font-display text-xl font-extrabold uppercase leading-none tracking-tight sm:text-2xl">
-              Up to <span className="text-gold">50% off</span>
+              تا <span className="text-gold">۵۰٪ تخفیف</span>
             </span>
           </span>
         </Link>
@@ -31,13 +31,13 @@ export default function PromoBanners() {
           </span>
           <span>
             <span className="block text-[9px] font-medium uppercase tracking-luxe text-ink/50">
-              Complimentary delivery
+              ارسال رایگان
             </span>
             <span className="mt-1.5 block font-display text-xl font-extrabold uppercase leading-none tracking-tight sm:text-2xl">
-              Free shipping worldwide
+              به سراسر جهان
             </span>
             <span className="mt-1 block text-[10px] uppercase tracking-wide3 text-ink/50">
-              On orders over $75
+              برای سفارش‌های بالای ۲ میلیون تومان
             </span>
           </span>
         </Link>

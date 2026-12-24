@@ -7,13 +7,13 @@ export default function SaleSection() {
       <div className="shell">
         <div className="reveal flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow text-coral">Special Offers</p>
+            <p className="eyebrow text-coral">پیشنهادهای ویژه</p>
             <h2 id="sale-heading" className="section-title mt-2">
-              Selected Pieces. <span className="text-ink/45">Special Prices.</span>
+              قطعه‌های منتخب. <span className="text-ink/45">قیمت‌های ویژه.</span>
             </h2>
           </div>
           <p className="max-w-xs text-[11px] leading-relaxed text-ink/50">
-            Final markdowns on archive colours and last sizes. Once they’re gone, they don’t return.
+            آخرین تخفیف‌ها روی رنگ‌های آرشیوی و سایزهای باقی‌مانده. وقتی تمام شوند، دیگر برنمی‌گردند.
           </p>
         </div>
 

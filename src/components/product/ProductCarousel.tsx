@@ -8,7 +8,7 @@ type Props = {
   label?: string;
 };
 
-export default function ProductCarousel({ products, label = 'Products' }: Props) {
+export default function ProductCarousel({ products, label = 'محصولات' }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
   const [dragging, setDragging] = useState(false);
@@ -46,7 +46,7 @@ export default function ProductCarousel({ products, label = 'Products' }: Props)
         <button
           type="button"
           onClick={() => scrollByPage(-1)}
-          aria-label="Previous products"
+          aria-label="محصولات بعدی"
           className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
         >
           <ArrowLeft size={16} strokeWidth={1.5} />
@@ -54,7 +54,7 @@ export default function ProductCarousel({ products, label = 'Products' }: Props)
         <button
           type="button"
           onClick={() => scrollByPage(1)}
-          aria-label="Next products"
+          aria-label="محصولات قبلی"
           className="flex h-10 w-10 items-center justify-center border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ivory"
         >
           <ArrowRight size={16} strokeWidth={1.5} />
@@ -64,7 +64,7 @@ export default function ProductCarousel({ products, label = 'Products' }: Props)
       <div
         ref={scroller}
         role="region"
-        aria-label={`${label} carousel`}
+        aria-label={`اسلایدر ${label}`}
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

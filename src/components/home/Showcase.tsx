@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { toPersianDigits } from '../../lib/format';
 
 const ANNOTATIONS = [
-  { label: 'Full-grain leather', detail: 'Vegetable-tanned in Tuscany' },
-  { label: 'Hand-stitched edges', detail: 'Saddle-stitched by one maker' },
-  { label: 'Brushed gold hardware', detail: 'Solid brass, not plated zinc' },
-  { label: 'Suede-lined interior', detail: 'One slip pocket, no clutter' },
+  { label: 'چرم تمام‌دانه', detail: 'دباغی گیاهی در توسکانی' },
+  { label: 'لبه‌های دوخته‌شده با دست', detail: 'دوخت زینی، به دست یک هنرمند' },
+  { label: 'یراق طلایی مات', detail: 'برنج توپر، نه رویِ آبکاری‌شده' },
+  { label: 'آستر جیر', detail: 'یک جیب صاف، بدون شلوغی' },
 ];
 
 const FLOATS = [
-  { src: '/images/float-sneaker.png', className: 'left-[2%] top-[12%] w-[22%] lg:w-[26%]', depth: 90, tilt: -8 },
-  { src: '/images/float-sunglasses.png', className: 'right-[0%] top-[34%] w-[26%] lg:w-[30%]', depth: 140, tilt: 6 },
-  { src: '/images/float-watch.png', className: 'left-[8%] bottom-[8%] w-[18%] lg:w-[20%]', depth: 200, tilt: -5 },
+  { src: '/images/float-sneaker.png', className: 'start-[2%] top-[12%] w-[22%] lg:w-[26%]', depth: 90, tilt: -8 },
+  { src: '/images/float-sunglasses.png', className: 'end-[0%] top-[34%] w-[26%] lg:w-[30%]', depth: 140, tilt: 6 },
+  { src: '/images/float-watch.png', className: 'start-[8%] bottom-[8%] w-[18%] lg:w-[20%]', depth: 200, tilt: -5 },
 ];
 
 export default function Showcase() {
@@ -67,7 +68,7 @@ export default function Showcase() {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="The atelier showcase" className="relative bg-navy text-ivory">
+    <section ref={sectionRef} aria-label="ویترین آتلیه" className="relative bg-navy text-ivory">
       <div className="relative h-[210vh]">
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
           <div
@@ -81,14 +82,14 @@ export default function Showcase() {
 
           <div className="shell relative grid w-full items-center gap-10 py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
             <div>
-              <p className="text-[10px] font-medium uppercase tracking-luxe text-gold">The Atelier</p>
+              <p className="text-[10px] font-medium uppercase tracking-luxe text-gold">آتلیه</p>
               <h2 className="mt-4 font-serif text-[clamp(2.2rem,4.6vw,3.9rem)] font-medium leading-[1.03]">
-                Made to be turned
-                <span className="block italic text-ivory/70">in the hand.</span>
+                ساخته‌شده تا
+                <span className="block italic text-ivory/70">در دست بچرخد.</span>
               </h2>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/60">
-                Scroll to examine the Structured Everyday Bag from every angle — the grain, the stitching and
-                the hardware that make it ours.
+                اسکرول کنید و «کیف دسته‌دار ساختارمند» را از هر زاویه ببینید — بافت چرم، دوخت و
+                یراق‌هایی که آن را از آنِ ما می‌کند.
               </p>
 
               <ul className="mt-10 space-y-1">
@@ -102,7 +103,7 @@ export default function Showcase() {
                       }`}
                     >
                       <span className="w-6 text-[10px] tabular-nums text-gold">
-                        0{index + 1}
+                        {toPersianDigits(String(index + 1).padStart(2, '0'))}
                       </span>
                       <span className="flex-1">
                         <span className="block text-[11px] font-semibold uppercase tracking-wide2">
@@ -154,23 +155,23 @@ export default function Showcase() {
               >
                 <img
                   src="/images/showcase.jpg"
-                  alt="Structured taupe leather handbag photographed on a stone plinth"
+                  alt="کیف چرمی خاکی‌رنگ ساختارمند، عکاسی‌شده روی پایهٔ سنگی"
                   loading="lazy"
                   className="h-auto w-full drop-shadow-[0_30px_50px_rgba(0,0,0,0.35)]"
                 />
               </div>
 
-              <span className="absolute bottom-2 right-2 text-[9px] uppercase tracking-luxe text-navy/40">
-                360° view
+              <span className="absolute bottom-2 end-2 text-[9px] uppercase tracking-luxe text-navy/40">
+                نمای {toPersianDigits(360)}°
               </span>
             </div>
           </div>
 
           <Link
             to="/product/structured-top-handle-bag"
-            className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-[10px] uppercase tracking-luxe text-ivory/60 transition-colors hover:text-gold lg:block"
+            className="absolute inset-x-0 bottom-8 mx-auto hidden w-max text-[10px] uppercase tracking-luxe text-ivory/60 transition-colors hover:text-gold lg:block"
           >
-            Shop the piece
+            خرید این قطعه
           </Link>
         </div>
       </div>

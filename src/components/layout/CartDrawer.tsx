@@ -2,9 +2,10 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Minus, Plus, X } from 'lucide-react';
 import { cartItemKey, useStore } from '../../store/StoreProvider';
-import { formatPrice, getProductById } from '../../data/products';
+import { getProductById } from '../../data/products';
+import { formatPrice, toPersianDigits } from '../../lib/format';
 
-const FREE_SHIPPING = 75;
+const FREE_SHIPPING = 2000000;
 
 export default function CartDrawer() {
   const { cart, cartOpen, setCartOpen, cartSubtotal, cartCount, removeFromCart, updateQty } = useStore();
@@ -36,19 +37,19 @@ export default function CartDrawer() {
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Shopping bag"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[430px] flex-col bg-ivory transition-transform duration-500 ease-luxe ${
+        aria-label="سبد خرید"
+        className={`absolute inset-y-0 start-0 flex w-full max-w-[430px] flex-col bg-ivory transition-transform duration-500 ease-luxe ${
           cartOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <header className="flex items-center justify-between border-b border-line px-5 py-5 sm:px-6">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide2">
-            Shopping Bag {cartCount > 0 && <span className="text-ink/40">({cartCount})</span>}
+          <h2 className="font-display text-sm font-bold tracking-wide2">
+            سبد خرید {cartCount > 0 && <span className="text-ink/40">({toPersianDigits(cartCount)})</span>}
           </h2>
           <button
             type="button"
             onClick={() => setCartOpen(false)}
-            aria-label="Close bag"
+            aria-label="بستن سبد خرید"
             className="flex h-9 w-9 items-center justify-center text-ink transition-colors hover:text-taupe"
           >
             <X size={19} strokeWidth={1.5} />
@@ -57,14 +58,13 @@ export default function CartDrawer() {
 
         {cart.length > 0 && (
           <div className="border-b border-line px-5 py-4 sm:px-6">
-            <p className="text-[11px] uppercase tracking-wide3 text-ink/60">
+            <p className="text-[11px] tracking-wide3 text-ink/60">
               {remaining > 0 ? (
                 <>
-                  You’re <span className="text-ink">{formatPrice(remaining)}</span> away from complimentary
-                  shipping
+                  تا ارسال رایگان <span className="text-ink">{formatPrice(remaining)}</span> باقی مانده
                 </>
               ) : (
-                <span className="text-ink">Complimentary shipping unlocked</span>
+                <span className="text-ink">ارسال رایگان فعال شد</span>
               )}
             </p>
             <div className="mt-2 h-px w-full bg-line">
@@ -76,12 +76,12 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5 sm:px-6">
           {cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-5 py-16 text-center">
-              <p className="font-serif text-2xl">Your bag is empty</p>
+              <p className="font-serif text-2xl">سبد خرید شما خالی است</p>
               <p className="max-w-[240px] text-sm text-ink/55">
-                Every wardrobe starts with one considered piece.
+                هر کمدی با یک انتخابِ سنجیده آغاز می‌شود.
               </p>
               <Link to="/shop" onClick={() => setCartOpen(false)} className="btn-dark mt-2">
-                Shop the collection
+                دیدن کالکشن
               </Link>
             </div>
           ) : (
@@ -110,18 +110,18 @@ export default function CartDrawer() {
                           <Link
                             to={`/product/${product.slug}`}
                             onClick={() => setCartOpen(false)}
-                            className="block truncate font-display text-[13px] font-semibold uppercase tracking-wide3 hover:text-taupe"
+                            className="block truncate font-display text-[13px] font-semibold tracking-wide3 hover:text-taupe"
                           >
                             {product.name}
                           </Link>
-                          <p className="mt-1 text-[11px] uppercase tracking-wide3 text-ink/50">
+                          <p className="mt-1 text-[11px] tracking-wide3 text-ink/50">
                             {item.color} · {item.size}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeFromCart(key)}
-                          aria-label={`Remove ${product.name}`}
+                          aria-label={`حذف ${product.name}`}
                           className="text-ink/40 transition-colors hover:text-coral"
                         >
                           <X size={15} strokeWidth={1.6} />
@@ -133,16 +133,16 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQty(key, item.qty - 1)}
-                            aria-label="Decrease quantity"
+                            aria-label="کاهش تعداد"
                             className="flex h-8 w-8 items-center justify-center text-ink/60 transition-colors hover:text-ink"
                           >
                             <Minus size={13} />
                           </button>
-                          <span className="w-6 text-center text-xs">{item.qty}</span>
+                          <span className="w-6 text-center text-xs">{toPersianDigits(item.qty)}</span>
                           <button
                             type="button"
                             onClick={() => updateQty(key, item.qty + 1)}
-                            aria-label="Increase quantity"
+                            aria-label="افزایش تعداد"
                             className="flex h-8 w-8 items-center justify-center text-ink/60 transition-colors hover:text-ink"
                           >
                             <Plus size={13} />
@@ -161,16 +161,16 @@ export default function CartDrawer() {
         {cart.length > 0 && (
           <footer className="border-t border-line px-5 py-5 sm:px-6">
             <div className="flex items-baseline justify-between">
-              <span className="text-[11px] uppercase tracking-wide2 text-ink/60">Subtotal</span>
+              <span className="text-[11px] tracking-wide2 text-ink/60">جمع کل</span>
               <span className="font-display text-lg font-semibold">{formatPrice(cartSubtotal)}</span>
             </div>
-            <p className="mt-1 text-[11px] text-ink/45">Shipping and taxes calculated at checkout.</p>
+            <p className="mt-1 text-[11px] text-ink/45">ارسال و مالیات در مرحلهٔ تکمیل خرید محاسبه می‌شود.</p>
             <div className="mt-4 grid gap-2">
               <Link to="/checkout" onClick={() => setCartOpen(false)} className="btn-dark w-full">
-                Checkout
+                تکمیل خرید
               </Link>
               <Link to="/cart" onClick={() => setCartOpen(false)} className="btn-outline w-full">
-                View bag
+                مشاهدهٔ سبد خرید
               </Link>
             </div>
           </footer>

@@ -10,7 +10,7 @@ const ICONS = {
 
 export default function TrustBar() {
   return (
-    <section aria-label="Our promises" className="border-t border-line bg-ivory">
+    <section aria-label="تعهدهای ما" className="border-t border-line bg-ivory">
       <div className="shell grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
         {TRUST_ITEMS.map((item, index) => {
           const Icon = ICONS[item.icon];
@@ -18,7 +18,7 @@ export default function TrustBar() {
             <div
               key={item.title}
               className={`flex items-center gap-3 py-6 lg:justify-center lg:px-6 ${
-                index % 2 === 0 ? 'border-r border-line lg:border-r-0' : ''
+                index % 2 === 0 ? 'border-e border-line lg:border-e-0' : ''
               } ${index < 2 ? 'border-b border-line lg:border-b-0' : ''}`}
             >
               <Icon size={22} strokeWidth={1.4} className="shrink-0 text-ink" aria-hidden />

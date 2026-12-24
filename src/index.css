@@ -10,12 +10,14 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    direction: rtl;
   }
 
   body {
     @apply bg-ivory text-ink font-sans antialiased;
+    direction: rtl;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.8;
     overflow-x: hidden;
   }
 
@@ -25,15 +27,16 @@
   h4 {
     @apply font-display;
     text-wrap: balance;
+    line-height: 1.35;
   }
 
   ::selection {
-    background: #1a1a2e;
-    color: #faf9f6;
+    background: #171310;
+    color: #f4ece0;
   }
 
   :focus-visible {
-    outline: 2px solid #c9a227;
+    outline: 2px solid #c1a173;
     outline-offset: 2px;
   }
 
@@ -66,29 +69,29 @@
   }
 
   .eyebrow {
-    @apply font-sans text-[10px] font-medium uppercase tracking-luxe text-taupe sm:text-[11px];
+    @apply font-sans text-[11px] font-medium tracking-luxe text-taupe sm:text-[12px];
   }
 
   .display-hero {
-    @apply font-display font-black uppercase leading-[0.86] tracking-[-0.02em];
+    @apply font-display font-light leading-[1.18] tracking-[-0.01em];
   }
 
   .section-title {
-    @apply font-display font-extrabold uppercase leading-[0.95] tracking-[-0.015em];
-    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    @apply font-display font-bold leading-[1.3] tracking-[-0.01em];
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
   }
 
   .serif-title {
-    @apply font-serif font-medium leading-[1.05] tracking-[-0.01em];
-    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    @apply font-serif font-medium leading-[1.35] tracking-[-0.01em];
+    font-size: clamp(1.6rem, 3.8vw, 3rem);
   }
 
   .btn {
-    @apply inline-flex h-12 items-center justify-center gap-3 px-7 text-[11px] font-medium uppercase tracking-wide2 transition-all duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-40;
+    @apply inline-flex h-12 items-center justify-center gap-3 px-7 text-[13px] font-medium tracking-wide2 transition-all duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-40;
   }
 
   .btn-dark {
-    @apply btn bg-ink text-ivory hover:bg-navy;
+    @apply btn bg-ink text-ivory hover:bg-espresso;
   }
 
   .btn-light {
@@ -100,11 +103,11 @@
   }
 
   .btn-gold {
-    @apply btn bg-gold text-ink hover:bg-[#b8931f];
+    @apply btn bg-gold text-ink hover:bg-brass;
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide2 text-ink transition-colors duration-300 hover:text-taupe;
+    @apply inline-flex items-center gap-2 text-[12px] font-medium tracking-wide2 text-ink transition-colors duration-300 hover:text-taupe;
   }
 
   .field {
@@ -112,7 +115,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center gap-2 border border-ink/15 bg-white px-3 py-1.5 text-[11px] uppercase tracking-wide3 transition-colors hover:border-ink;
+    @apply inline-flex items-center gap-2 border border-ink/15 bg-white px-3 py-1.5 text-[12px] tracking-wide3 transition-colors hover:border-ink;
   }
 
   .hairline {
@@ -161,12 +164,12 @@
   }
 
   .nav-link {
-    @apply relative py-1 text-[11px] font-medium uppercase tracking-wide2 text-ink/80 transition-colors duration-300 hover:text-ink;
+    @apply relative py-1 text-[12px] font-medium tracking-wide2 text-ink/80 transition-colors duration-300 hover:text-ink;
   }
 
   .nav-link::after {
     content: '';
-    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-gold transition-all duration-300 ease-luxe;
+    @apply absolute -bottom-0.5 start-0 h-px w-0 bg-gold transition-all duration-300 ease-luxe;
   }
 
   .nav-link:hover::after,
@@ -186,5 +189,10 @@
 
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Vertical "scroll" caption used by the hero */
+  .vertical-caption {
+    writing-mode: vertical-rl;
   }
 }

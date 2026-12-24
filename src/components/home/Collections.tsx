@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { COLLECTIONS } from '../../data/site';
 import { SectionHeader } from '../product/ProductGrid';
+import { toPersianDigits } from '../../lib/format';
 
 const SPANS = [
   'lg:col-span-7 aspect-[4/5] lg:aspect-[5/6]',
@@ -16,10 +17,10 @@ export default function Collections() {
       <div className="shell">
         <div className="reveal">
           <SectionHeader
-            eyebrow="Featured Collections"
+            eyebrow="کالکشن‌های منتخب"
             id="collections-heading"
-            title="Curated, Not Collected"
-            linkLabel="All collections"
+            title="گزیده، نه گردآمده"
+            linkLabel="همهٔ کالکشن‌ها"
             linkTo="/collections"
           />
         </div>
@@ -43,7 +44,7 @@ export default function Collections() {
               />
               <span className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                 <span className="block font-display text-[10px] font-semibold uppercase tracking-luxe text-gold">
-                  Collection {String(index + 1).padStart(2, '0')}
+                  کالکشن {toPersianDigits(String(index + 1).padStart(2, '0'))}
                 </span>
                 <span className="mt-2 block font-serif text-2xl font-medium leading-tight text-ivory sm:text-3xl">
                   {collection.title}
@@ -52,10 +53,10 @@ export default function Collections() {
                   {collection.description}
                 </span>
                 <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-wide2 text-ivory">
-                  Explore collection
-                  <ArrowRight
+                  مشاهدهٔ کالکشن
+                  <ArrowLeft
                     size={13}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+                    className="transition-transform duration-300 group-hover:-translate-x-1"
                   />
                 </span>
               </span>

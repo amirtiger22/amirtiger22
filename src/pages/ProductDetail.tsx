@@ -9,23 +9,25 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react';
-import { discountPercent, formatPrice, getProduct, relatedProducts } from '../data/products';
+import { discountPercent, getProduct, relatedProducts } from '../data/products';
+import { formatPrice, toPersianDigits } from '../lib/format';
+import { DEPARTMENT_LABELS, TYPE_LABELS } from '../data/labels';
 import { useStore } from '../store/StoreProvider';
 import ProductGrid from '../components/product/ProductGrid';
 import NotFound from './NotFound';
 
 const ACCORDIONS = [
   {
-    title: 'Details & composition',
-    body: 'Every piece is cut in small runs from traceable natural fibres. Full composition, origin and care instructions are listed above — if you need measurements, our size guide has the full chart.',
+    title: 'جزئیات و ترکیب',
+    body: 'هر قطعه در تعداد محدود و از الیاف طبیعی قابل‌ردیابی برش خورده است. ترکیب کامل، محل تولید و دستور نگهداری در همین صفحه آمده است — اگر به اندازه‌ها نیاز دارید، راهنمای سایز جدول کامل را در اختیارتان می‌گذارد.',
   },
   {
-    title: 'Shipping & returns',
-    body: 'Complimentary shipping on orders over $75, dispatched within 24 hours. Returns are free within 30 days, unworn with tags attached.',
+    title: 'ارسال و مرجوعی',
+    body: 'ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان، با تحویل تا ۲۴ ساعت. مرجوعی تا ۳۰ روز رایگان است، به شرط استفاده‌نشدن و همراه با برچسب‌ها.',
   },
   {
-    title: 'Care & repair',
-    body: 'Store knitwear folded, never hung. We offer repairs on all outerwear and leather goods for the life of the piece — write to the studio and we will arrange it.',
+    title: 'نگهداری و تعمیر',
+    body: 'بافت‌ها را تاشده نگه دارید، هرگز آویزان نکنید. تعمیر پوشاک بیرونی و محصولات چرمی برای تمام عمر قطعه انجام می‌شود — با استودیو در تماس باشید تا هماهنگ کنیم.',
   },
 ];
 
@@ -67,13 +69,13 @@ export default function ProductDetail() {
   return (
     <div className="bg-ivory">
       <div className="shell pt-6">
-        <nav aria-label="Breadcrumb" className="text-[10px] uppercase tracking-wide3 text-ink/40">
+        <nav aria-label="مسیر صفحه" className="text-[10px] uppercase tracking-wide3 text-ink/40">
           <Link to="/" className="transition-colors hover:text-ink">
-            Home
+            خانه
           </Link>
           <span className="mx-2">/</span>
-          <Link to={`/shop?department=${product.department}`} className="capitalize transition-colors hover:text-ink">
-            {product.department}
+          <Link to={`/shop?department=${product.department}`} className="transition-colors hover:text-ink">
+            {DEPARTMENT_LABELS[product.department]}
           </Link>
           <span className="mx-2">/</span>
           <span className="text-ink/70">{product.name}</span>
@@ -85,12 +87,12 @@ export default function ProductDetail() {
           <div className="relative overflow-hidden bg-mist">
             <img
               src={product.images[activeImage]}
-              alt={`${product.name} — view ${activeImage + 1}`}
+              alt={`${product.name} — نمای ${toPersianDigits(activeImage + 1)}`}
               className="aspect-[4/5] w-full object-cover"
             />
             {discount > 0 && (
-              <span className="absolute left-4 top-4 bg-coral px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide2 text-ivory">
-                −{discount}% off
+              <span className="absolute start-4 top-4 bg-coral px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wide2 text-ivory">
+                {toPersianDigits(discount)}٪ تخفیف
               </span>
             )}
           </div>
@@ -101,7 +103,7 @@ export default function ProductDetail() {
                 key={image + index}
                 type="button"
                 onClick={() => setActiveImage(index)}
-                aria-label={`Show image ${index + 1}`}
+                aria-label={`نمایش تصویر ${toPersianDigits(index + 1)}`}
                 aria-pressed={activeImage === index}
                 className={`overflow-hidden bg-mist transition-all ${
                   activeImage === index ? 'ring-1 ring-ink' : 'opacity-70 hover:opacity-100'
@@ -119,7 +121,7 @@ export default function ProductDetail() {
         </div>
 
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <p className="eyebrow">{product.type}</p>
+          <p className="eyebrow">{TYPE_LABELS[product.type]}</p>
           <h1 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.6rem)] font-extrabold uppercase leading-[1.05] tracking-tight">
             {product.name}
           </h1>
@@ -131,7 +133,7 @@ export default function ProductDetail() {
             )}
             <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide3 text-ink/45">
               <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${product.inStock ? 'bg-green-600' : 'bg-coral'}`} />
-              {product.inStock ? 'In stock' : 'Sold out'}
+              {product.inStock ? 'موجود' : 'ناموجود'}
             </span>
           </div>
 
@@ -140,7 +142,7 @@ export default function ProductDetail() {
           <div className="mt-7">
             <div className="flex items-center justify-between">
               <p className="text-[10px] font-semibold uppercase tracking-wide2 text-ink/50">
-                Colour — <span className="text-ink">{color}</span>
+                رنگ — <span className="text-ink">{color}</span>
               </p>
             </div>
             <div className="mt-3 flex flex-wrap gap-2.5">
@@ -163,9 +165,9 @@ export default function ProductDetail() {
 
           <div className="mt-7">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-wide2 text-ink/50">Size</p>
+              <p className="text-[10px] font-semibold uppercase tracking-wide2 text-ink/50">سایز</p>
               <Link to="/info/size-guide" className="text-[10px] uppercase tracking-wide3 text-ink/45 underline underline-offset-4 hover:text-ink">
-                Size guide
+                راهنمای سایز
               </Link>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -184,11 +186,11 @@ export default function ProductDetail() {
                       : 'border-line text-ink/70 hover:border-ink/50'
                   }`}
                 >
-                  {option}
+                  {toPersianDigits(option)}
                 </button>
               ))}
             </div>
-            {sizeError && <p className="mt-2 text-[11px] text-coral">Please select a size to continue.</p>}
+            {sizeError && <p className="mt-2 text-[11px] text-coral">لطفاً سایز را انتخاب کنید.</p>}
           </div>
 
           <div className="mt-7 flex flex-col gap-2 sm:flex-row">
@@ -196,16 +198,16 @@ export default function ProductDetail() {
               <button
                 type="button"
                 onClick={() => setQty((value) => Math.max(1, value - 1))}
-                aria-label="Decrease quantity"
+                aria-label="کاهش تعداد"
                 className="flex h-10 w-9 items-center justify-center text-ink/60 hover:text-ink"
               >
                 <Minus size={14} />
               </button>
-              <span className="text-sm">{qty}</span>
+              <span className="text-sm">{toPersianDigits(qty)}</span>
               <button
                 type="button"
                 onClick={() => setQty((value) => Math.min(10, value + 1))}
-                aria-label="Increase quantity"
+                aria-label="افزایش تعداد"
                 className="flex h-10 w-9 items-center justify-center text-ink/60 hover:text-ink"
               >
                 <Plus size={14} />
@@ -213,13 +215,13 @@ export default function ProductDetail() {
             </div>
 
             <button type="button" onClick={add} className="btn-dark h-12 flex-1 justify-center">
-              Add to bag — {formatPrice(product.price * qty)}
+              افزودن به سبد — {formatPrice(product.price * qty)}
             </button>
 
             <button
               type="button"
               onClick={() => toggleWishlist(product.id)}
-              aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
+              aria-label={saved ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
               aria-pressed={saved}
               className="flex h-12 w-12 shrink-0 items-center justify-center border border-ink/20 transition-colors hover:border-ink"
             >
@@ -229,16 +231,16 @@ export default function ProductDetail() {
 
           <ul className="mt-7 grid gap-2.5 border-y border-line py-5 text-[11px] text-ink/60 sm:grid-cols-2">
             <li className="flex items-center gap-2">
-              <Truck size={15} strokeWidth={1.4} /> Free shipping over $75
+              <Truck size={15} strokeWidth={1.4} /> ارسال رایگان بالای ۲ میلیون تومان
             </li>
             <li className="flex items-center gap-2">
-              <RefreshCcw size={15} strokeWidth={1.4} /> 30-day returns
+              <RefreshCcw size={15} strokeWidth={1.4} /> مرجوعی تا ۳۰ روز
             </li>
             <li className="flex items-center gap-2">
-              <ShieldCheck size={15} strokeWidth={1.4} /> Secure checkout
+              <ShieldCheck size={15} strokeWidth={1.4} /> پرداخت امن
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden className="text-gold">◆</span> Made in small runs
+              <span aria-hidden className="text-gold">◆</span> تولید در تعداد محدود
             </li>
           </ul>
 
@@ -249,7 +251,7 @@ export default function ProductDetail() {
                   type="button"
                   onClick={() => setOpenAccordion(openAccordion === index ? -1 : index)}
                   aria-expanded={openAccordion === index}
-                  className="flex w-full items-center justify-between py-4 text-left text-[11px] font-semibold uppercase tracking-wide2"
+                  className="flex w-full items-center justify-between py-4 text-start text-[11px] font-semibold uppercase tracking-wide2"
                 >
                   {item.title}
                   <ChevronDown
@@ -290,10 +292,10 @@ export default function ProductDetail() {
         <div className="shell">
           <div className="flex items-end justify-between gap-4">
             <h2 id="related-heading" className="section-title">
-              You may also like
+              محصولات مشابه
             </h2>
             <Link to={`/shop?department=${product.department}`} className="link-arrow">
-              Shop {product.department}
+              فروشگاه {DEPARTMENT_LABELS[product.department]}
             </Link>
           </div>
           <div className="mt-8">

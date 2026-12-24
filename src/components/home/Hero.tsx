@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default function Hero() {
-  const imageRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
 
   const handleMove = (event: React.PointerEvent<HTMLElement>) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -12,7 +12,7 @@ export default function Hero() {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    node.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 0) scale(1.04)`;
+    node.style.transform = `translate3d(${x * 14}px, ${y * 10}px, 0) scale(1.05)`;
   };
 
   const resetMove = () => {
@@ -21,82 +21,80 @@ export default function Hero() {
 
   return (
     <section
-      aria-label="New collection campaign"
+      aria-label="کمپین کالکشن جدید"
       onPointerMove={handleMove}
       onPointerLeave={resetMove}
-      className="relative overflow-hidden bg-ivory"
+      className="relative isolate overflow-hidden bg-espresso"
     >
-      <div className="grid lg:grid-cols-[1.02fr_1fr]">
-        <div className="order-2 flex flex-col justify-center px-5 pb-14 pt-10 sm:px-8 lg:order-1 lg:px-14 lg:py-20 xl:px-20">
-          <div className="animate-fadeUp" style={{ animationDelay: '80ms' }}>
-            <span aria-hidden className="mb-5 block h-px w-14 bg-ink/30" />
-            <p className="eyebrow">New Collection</p>
-          </div>
+      <div className="relative h-[72vh] min-h-[460px] w-full sm:h-[78vh] lg:h-[86vh] lg:min-h-[600px]">
+        <img
+          ref={imageRef}
+          src="/images/hero.jpg"
+          alt="دو مدل با پوشاک کرم و زغالی از کالکشن جدید استایلیست"
+          className="absolute inset-0 h-full w-full animate-slowZoom object-cover object-[50%_35%] transition-transform duration-700 ease-luxe"
+        />
 
-          <h1
-            className="display-hero mt-5 animate-fadeUp text-[clamp(3.1rem,10.5vw,7.4rem)]"
-            style={{ animationDelay: '180ms' }}
-          >
-            <span className="block text-ink">Summer</span>
-            <span className="block text-taupe">Essentials</span>
-          </h1>
+        {/* dark scrim, strongest behind the Persian copy on the start side */}
+        <div className="absolute inset-0 bg-gradient-to-l from-espresso via-espresso/70 to-espresso/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-espresso/25" />
 
-          <div
-            className="mt-7 flex items-center gap-4 animate-fadeUp"
-            style={{ animationDelay: '320ms' }}
-          >
-            <span aria-hidden className="h-px w-10 bg-ink/25" />
-            <span className="text-[10px] font-medium uppercase tracking-luxe text-ink/60">
-              Drop now live
-            </span>
-            <span aria-hidden className="h-px w-10 bg-ink/25" />
-          </div>
+        <div className="relative z-10 flex h-full items-center">
+          <div className="shell">
+            <div className="max-w-2xl text-cream">
+              <p
+                className="animate-fadeUp text-[11px] font-medium tracking-luxe text-cream/70 sm:text-[12px]"
+                style={{ animationDelay: '80ms' }}
+              >
+                کالکشن جدید — پاییز و زمستان
+              </p>
 
-          <p
-            className="mt-6 max-w-sm text-[15px] leading-relaxed text-ink/65 animate-fadeUp"
-            style={{ animationDelay: '400ms' }}
-          >
-            Discover a carefully curated collection of modern fashion, timeless essentials and statement
-            pieces.
-          </p>
+              <h1
+                className="display-hero mt-5 animate-fadeUp text-[clamp(2.6rem,6.6vw,5.4rem)]"
+                style={{ animationDelay: '180ms' }}
+              >
+                <span className="block">تایم‌لس،</span>
+                <span className="block text-cream/85">به رنگ طبیعت</span>
+              </h1>
 
-          <div
-            className="mt-9 flex flex-wrap items-center gap-6 animate-fadeUp"
-            style={{ animationDelay: '500ms' }}
-          >
-            <Link to="/shop" className="btn-dark group">
-              Shop now
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-            <Link to="/shop?sort=newest" className="link-arrow">
-              New arrivals
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
+              <p
+                className="mt-6 max-w-md animate-fadeUp text-[14px] leading-[2] text-cream/75 sm:text-[15px]"
+                style={{ animationDelay: '300ms' }}
+              >
+                پایه‌های ضروری برای کمدی مدرن. پارچه‌های پریمیوم، برش‌های دقیق و طراحی‌هایی که سال‌ها
+                می‌مانند.
+              </p>
 
-        <div className="relative order-1 lg:order-2">
-          <div className="relative h-[54vh] min-h-[400px] overflow-hidden bg-mist lg:h-full lg:min-h-[660px]">
-            <div ref={imageRef} className="h-full w-full transition-transform duration-500 ease-luxe">
-              <img
-                src="/images/hero.jpg"
-                alt="Two models wearing oversized charcoal and cream hoodies from the summer collection"
-                className="h-full w-full animate-slowZoom object-cover object-[50%_30%]"
-              />
-            </div>
-
-            <div className="absolute right-4 top-5 flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full bg-[#e7ddcd]/95 text-center ring-1 ring-ink/10 backdrop-blur-sm sm:right-6 sm:top-7 sm:h-[132px] sm:w-[132px] lg:right-8 lg:top-9 lg:h-[152px] lg:w-[152px]">
-              <span className="text-[8px] uppercase tracking-luxe text-ink/60 sm:text-[9px]">Up to</span>
-              <span className="font-display text-[30px] font-black leading-none tracking-tight text-navy sm:text-4xl lg:text-[42px]">
-                50%
-              </span>
-              <span className="text-[8px] uppercase tracking-luxe text-ink/60 sm:text-[9px]">Off</span>
+              <div
+                className="mt-9 flex flex-wrap items-center gap-4 animate-fadeUp"
+                style={{ animationDelay: '420ms' }}
+              >
+                <Link
+                  to="/shop"
+                  className="btn group bg-cream text-espresso hover:bg-brass"
+                >
+                  خرید کنید
+                  <ArrowLeft
+                    size={16}
+                    className="transition-transform duration-300 group-hover:-translate-x-1"
+                  />
+                </Link>
+                <Link
+                  to="/collections"
+                  className="btn border border-cream/40 text-cream hover:border-cream hover:bg-cream/10"
+                >
+                  کالکشن‌ها
+                </Link>
+              </div>
             </div>
           </div>
         </div>
+
+        <span
+          aria-hidden
+          className="absolute bottom-8 left-6 z-10 hidden text-[10px] tracking-luxe text-cream/45 lg:block vertical-caption"
+        >
+          اسکرول کنید
+        </span>
       </div>
     </section>
   );
